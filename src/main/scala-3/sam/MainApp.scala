@@ -30,6 +30,12 @@ object MainApp extends JFXApp3:
     val pane =loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach((_.setCenter(pane)))
 
+  def showMainWindow(): Unit =
+    val welcome = getClass.getResource("/sam/view/MainWindow.fxml")
+    val loader = new FXMLLoader(welcome)
+    val pane = loader.load[javafx.scene.layout.AnchorPane]()
+    rootPane.foreach((_.setCenter(pane)))
+
   def showAbout(): Boolean =
     val about = getClass.getResource("/sam/view/About.fxml")
     val loader = new FXMLLoader(about)
@@ -45,5 +51,5 @@ object MainApp extends JFXApp3:
     ctrl.stage = Option(mywindow)
     mywindow.showAndWait() //pop up
     ctrl.okClicked
-   
+
 
