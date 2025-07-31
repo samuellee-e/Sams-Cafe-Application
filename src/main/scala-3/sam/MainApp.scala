@@ -28,7 +28,7 @@ object MainApp extends JFXApp3:
   }
 
   def showWelcome(): Unit =
-    val welcome = getClass.getResource("/sam/view/Welcome.fxml")
+    val welcome = getClass.getResource("/sam/view/Login.fxml")
     val loader = new FXMLLoader(welcome)
     val pane =loader.load[javafx.scene.layout.AnchorPane]()
     rootPane.foreach((_.setCenter(pane)))

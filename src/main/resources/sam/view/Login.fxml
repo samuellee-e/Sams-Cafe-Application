@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" styleClass="login-background" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.LoginController">
+    <children>
+        <VBox alignment="CENTER" layoutX="100.0" layoutY="50.0" prefHeight="300.0" prefWidth="400.0" spacing="15.0" styleClass="login-container" AnchorPane.bottomAnchor="50.0" AnchorPane.leftAnchor="100.0" AnchorPane.rightAnchor="100.0" AnchorPane.topAnchor="50.0">
+            <children>
+                <Label styleClass="login-title" text="Welcome to Sam's Cafe">
+                    <font>
+                        <Font size="24.0" />
+                    </font>
+                </Label>
+                <Label styleClass="login-subtitle" text="Your healthy diet starts here — please log in." />
+                <TextField fx:id="emailField" promptText="Email" styleClass="login-field" />
+                <PasswordField fx:id="passwordField" promptText="Password" styleClass="login-field" />
+                <Label fx:id="errorLabel" styleClass="error-label" />
+                <Button defaultButton="true" onAction="#handleLogin" prefWidth="150.0" styleClass="login-button" text="Login" />
+            </children>
+            <padding>
+                <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>
