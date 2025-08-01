@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sam.view.OrderDetailsController">
+    <children>
+        <VBox spacing="15.0" AnchorPane.topAnchor="10.0" AnchorPane.leftAnchor="15.0"
+              AnchorPane.rightAnchor="15.0" AnchorPane.bottomAnchor="10.0">
+            <children>
+                <Label fx:id="orderIdLabel" styleClass="order-title" />
+                <HBox spacing="15">
+                    <children>
+                        <Label fx:id="dateLabel" />
+                        <Label fx:id="timeLabel" />
+                        <Label fx:id="tableNumberLabel" />
+                        <Label fx:id="statusLabel" />
+                    </children>
+                </HBox>
+                <Separator />
+                <Label text="Ordered Items:" styleClass="section-header" />
+                <ListView fx:id="itemsListView" prefHeight="150.0" />
+                <Label fx:id="totalLabel" styleClass="total-label" />
+                <Label fx:id="nutritionLabel" styleClass="nutrition-label" wrapText="true" />
+                <HBox alignment="CENTER_RIGHT">
+                    <children>
+                        <Button text="Back" onAction="#handleBack" styleClass="back-button" />
+                    </children>
+                </HBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
