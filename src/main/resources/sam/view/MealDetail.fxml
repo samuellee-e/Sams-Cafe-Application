@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.MealDetailController">
+    <children>
+        <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="400.0" prefWidth="600.0"
+                    AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox spacing="15.0" styleClass="meal-detail-container">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                            <children>
+                                <Button onAction="#handleBack" styleClass="back-button" text="← Back to Menu" />
+                                <Region HBox.hgrow="ALWAYS" />
+                            </children>
+                        </HBox>
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox alignment="CENTER" prefWidth="280.0" styleClass="image-container">
+                                    <children>
+                                        <ImageView fx:id="mealImageView" fitWidth="260.0"
+                                                   pickOnBounds="true" preserveRatio="true"
+                                                   styleClass="meal-detail-image" />
+                                    </children>
+                                </VBox>
+                                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label fx:id="mealNameLabel" styleClass="meal-detail-title" text="Meal Name" />
+                                        <Label fx:id="mealPriceLabel" styleClass="meal-detail-price" text="\$0.00" />
+                                        <Label fx:id="mealDescriptionLabel" styleClass="meal-detail-description"
+                                               text="Meal description" wrapText="true" />
+                                        <GridPane hgap="10.0" vgap="5.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints />
+                                                <ColumnConstraints />
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                            </rowConstraints>
+                                            <children>
+                                                <Label styleClass="nutrition-label" text="Calories:" />
+                                                <Label fx:id="caloriesLabel" styleClass="nutrition-value"
+                                                       text="0" GridPane.columnIndex="1" />
+                                                <Label styleClass="nutrition-label" text="Protein:" GridPane.rowIndex="1" />
+                                                <Label fx:id="proteinLabel" styleClass="nutrition-value"
+                                                       text="0g" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                <Label styleClass="nutrition-label" text="Fat:" GridPane.rowIndex="2" />
+                                                <Label fx:id="fatLabel" styleClass="nutrition-value"
+                                                       text="0g" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                <Label styleClass="nutrition-label" text="Carbs:" GridPane.rowIndex="3" />
+                                                <Label fx:id="carbsLabel" styleClass="nutrition-value"
+                                                       text="0g" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                            </children>
+                                        </GridPane>
+                                        <Separator />
+                                        <Label styleClass="section-title" text="Ingredients:" />
+                                        <Label fx:id="ingredientsLabel" text="Ingredients list" wrapText="true" />
+                                        <Label styleClass="section-title" text="Portion Size:" />
+                                        <Label fx:id="portionLabel" text="Portion size" />
+                                        <Label styleClass="section-title" text="Allergens:" />
+                                        <Label fx:id="allergensLabel" text="None" />
+                                        <Label styleClass="section-title" text="Tags:" />
+                                        <Label fx:id="tagsLabel" text="Tags" />
+                                        <Separator />
+                                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                            <children>
+                                                <Label text="Quantity:" />
+                                                <Spinner fx:id="quantitySpinner" prefWidth="60.0" />
+                                                <Button onAction="#handleAddToCart" styleClass="add-to-cart-btn"
+                                                        text="Add to Cart" />
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>
