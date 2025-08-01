@@ -8,50 +8,138 @@ import scalafx.Includes.*
 import scalafx.collections.ObservableBuffer
 import scalafx.stage.Modality.ApplicationModal
 import scalafx.stage.Stage
-import sam.model.Meal
+import sam.model.*
+import sam.view.*
 import java.net.URL
 
 object MainApp extends JFXApp3:
   var rootPane: Option[javafx.scene.layout.BorderPane] = None
-  val myfood: ObservableBuffer[Meal] = ObservableBuffer() //empty collection
+  var currentUser: Option[User] = None
+
+  // Data collections
+  val users: ObservableBuffer[User] = ObservableBuffer()
+  val meals: ObservableBuffer[Meal] = ObservableBuffer()
+  val cart: ObservableBuffer[CartItem] = ObservableBuffer()
+  val orders: ObservableBuffer[Order] = ObservableBuffer()
+
   override def start(): Unit = {
+    initializeData()
+
     val rootLayoutResource: URL = getClass.getResource("/sam/view/RootLayout.fxml")
     val loader = new FXMLLoader(rootLayoutResource)
     val rootLayout = loader.load[javafx.scene.layout.BorderPane]()
-    rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]()) //initialize
+    rootPane = Option(loader.getRoot[javafx.scene.layout.BorderPane]())
+
     stage = new PrimaryStage():
-      title = "Sam"
+      title = "Sam's Cafe"
       scene = new Scene():
         root = rootLayout
-    showWelcome() //first window
+        stylesheets += getClass.getResource("/sam/view/Styles.css").toExternalForm
+
+    showLogin()
   }
 
-  def showWelcome(): Unit =
-    val welcome = getClass.getResource("/sam/view/Login.fxml")
-    val loader = new FXMLLoader(welcome)
-    val pane =loader.load[javafx.scene.layout.AnchorPane]()
-    rootPane.foreach((_.setCenter(pane)))
+  private def initializeData(): Unit = {
+    users ++= User.sampleUsers
+    meals ++= Meal.sampleMeals
+  }
 
-  def showMainWindow(): Unit =
-    val welcome = getClass.getResource("/sam/view/MainWindow.fxml")
-    val loader = new FXMLLoader(welcome)
+  def showLogin(): Unit = {
+    loadView("/sam/view/Login.fxml")
+  }
+
+  def showFoodCatalog(): Unit = {
+    loadView("/sam/view/FoodCatalog.fxml")
+  }
+
+  def showMealDetail(meal: Meal): Unit = {
+    val loader = loadViewWithController("/sam/view/MealDetail.fxml")
+    val controller = loader.getController[MealDetailController]()
+    controller.setMeal(meal)
+  }
+
+  def showCart(): Unit = {
+    loadView("/sam/view/Cart.fxml")
+  }
+
+  def showConfirmOrder(): Unit = {
+    loadView("/sam/view/ConfirmOrder.fxml")
+  }
+
+  def showOrderConfirmation(order: Order): Unit = {
+    val loader = loadViewWithController("/sam/view/OrderConfirmation.fxml")
+    val controller = loader.getController[OrderConfirmationController]()
+    controller.setOrder(order)
+  }
+
+  def showProfile(): Unit = {
+    loadView("/sam/view/CustomerProfile.fxml")
+  }
+
+  private def loadView(resourcePath: String): Unit = {
+    val resource = getClass.getResource(resourcePath)
+    val loader = new FXMLLoader(resource)
     val pane = loader.load[javafx.scene.layout.AnchorPane]()
-    rootPane.foreach((_.setCenter(pane)))
+    rootPane.foreach(_.setCenter(pane))
+  }
 
-  def showAbout(): Boolean =
-    val about = getClass.getResource("/sam/view/About.fxml")
-    val loader = new FXMLLoader(about)
-    loader.load()
-    val pane = loader.getRoot[javafx.scene.layout.AnchorPane]()
-    val mywindow = new Stage():
-      initOwner(stage)
-      initModality(ApplicationModal)
-      title = "About"
-      scene = new Scene():
-        root = pane
-    val ctrl = loader.getController[AboutController]()
-    ctrl.stage = Option(mywindow)
-    mywindow.showAndWait() //pop up
-    ctrl.okClicked
+  private def loadViewWithController(resourcePath: String): FXMLLoader = {
+    val resource = getClass.getResource(resourcePath)
+    val loader = new FXMLLoader(resource)
+    val pane = loader.load[javafx.scene.layout.AnchorPane]()
+    rootPane.foreach(_.setCenter(pane))
+    loader
+  }
 
+  def addToCart(meal: Meal, quantity: Int = 1): Unit = {
+    cart.find(_.meal.id == meal.id) match {
+      case Some(existingItem) =>
+        existingItem.quantity.value += quantity
+      case None =>
+        cart += CartItem(meal, quantity)
+    }
+  }
 
+  def removeFromCart(mealId: String): Unit = {
+    cart.removeAll(cart.filter(_.meal.id == mealId))
+  }
+
+  def clearCart(): Unit = {
+    cart.clear()
+  }
+
+  def login(email: String, password: String): Boolean = {
+    users.find(u => u.email == email && u.password == password) match {
+      case Some(user) =>
+        currentUser = Some(user)
+        true
+      case None =>
+        false
+    }
+  }
+
+  def logout(): Unit = {
+    currentUser = None
+    clearCart()
+    showLogin()
+  }
+
+  def placeOrder(tableNumber: String): Order = {
+    val order = Order(
+      id = s"ORD${System.currentTimeMillis()}",
+      user = currentUser.get,
+      items = cart.toList,
+      tableNumber = tableNumber,
+      timestamp = java.time.LocalDateTime.now(),
+      status = "Preparing"
+    )
+    orders += order
+    clearCart()
+    order
+  }
+
+  def showOrderDetails(order: Order): Unit = {
+    val loader = loadViewWithController("/sam/view/OrderDetails.fxml")
+    val controller = loader.getController[OrderDetailsController]()
+    controller.setOrder(order)
+  }
