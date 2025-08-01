@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.CartController">
+    <children>
+        <VBox prefHeight="400.0" prefWidth="600.0" spacing="10.0" AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" prefHeight="40.0" spacing="10.0" styleClass="header">
+                    <children>
+                        <Label styleClass="page-title" text="My Order" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button onAction="#handleContinueShopping" styleClass="continue-shopping-btn"
+                                text="Continue Shopping" />
+                    </children>
+                    <padding>
+                        <Insets left="10.0" right="10.0" />
+                    </padding>
+                </HBox>
+                <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+                    <children>
+                        <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <Label styleClass="section-title" text="Cart Items" />
+                                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS">
+                                    <content>
+                                        <VBox fx:id="cartItemsContainer" spacing="10.0">
+                                            <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                            </padding>
+                                        </VBox>
+                                    </content>
+                                </ScrollPane>
+                            </children>
+                        </VBox>
+                        <VBox prefWidth="200.0" spacing="10.0" styleClass="order-summary">
+                            <children>
+                                <Label styleClass="section-title" text="Order Summary" />
+                                <GridPane hgap="5.0" vgap="5.0">
+                                    <columnConstraints>
+                                        <ColumnConstraints />
+                                        <ColumnConstraints />
+                                    </columnConstraints>
+                                    <rowConstraints>
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                        <RowConstraints />
+                                    </rowConstraints>
+                                    <children>
+                                        <Label text="Total Price:" />
+                                        <Label fx:id="totalPriceLabel" styleClass="total-value" text="\$0.00"
+                                               GridPane.columnIndex="1" />
+                                        <Label text="Total Calories:" GridPane.rowIndex="1" />
+                                        <Label fx:id="totalCaloriesLabel" styleClass="nutrition-value" text="0"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                        <Label text="Total Protein:" GridPane.rowIndex="2" />
+                                        <Label fx:id="totalProteinLabel" styleClass="nutrition-value" text="0g"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                        <Label text="Total Fat:" GridPane.rowIndex="3" />
+                                        <Label fx:id="totalFatLabel" styleClass="nutrition-value" text="0g"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                        <Label text="Total Carbs:" GridPane.rowIndex="4" />
+                                        <Label fx:id="totalCarbsLabel" styleClass="nutrition-value" text="0g"
+                                               GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                    </children>
+                                </GridPane>
+                                <Separator />
+                                <Button onAction="#handleConfirmOrder" prefWidth="150.0"
+                                        styleClass="confirm-order-btn" text="Confirm Order" />
+                            </children>
+                            <padding>
+                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                            </padding>
+                        </VBox>
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+            </padding>
+        </VBox>
+    </children>
+</AnchorPane>
