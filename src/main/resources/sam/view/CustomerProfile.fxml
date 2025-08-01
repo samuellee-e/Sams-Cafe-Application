@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.CustomerProfileController">
+    <children>
+        <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="400.0" prefWidth="600.0"
+                    AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox prefWidth="600.0" spacing="15.0">
+                    <children>
+                        <HBox alignment="CENTER_LEFT" prefHeight="40.0" spacing="10.0" styleClass="header">
+                            <children>
+                                <Label styleClass="page-title" text="Customer Profile" />
+                                <Region HBox.hgrow="ALWAYS" />
+                                <Button onAction="#handleBack" styleClass="back-button" text="Back to Menu" />
+                            </children>
+                            <padding>
+                                <Insets left="10.0" right="10.0" />
+                            </padding>
+                        </HBox>
+                        <HBox spacing="20.0">
+                            <children>
+                                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                                    <children>
+                                        <Label styleClass="section-title" text="Personal Information" />
+                                        <GridPane hgap="10.0" vgap="10.0">
+                                            <columnConstraints>
+                                                <ColumnConstraints prefWidth="80.0" />
+                                                <ColumnConstraints />
+                                            </columnConstraints>
+                                            <rowConstraints>
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                                <RowConstraints />
+                                            </rowConstraints>
+                                            <children>
+                                                <Label text="Name:" />
+                                                <TextField fx:id="nameField" prefWidth="200.0" GridPane.columnIndex="1" />
+                                                <Label text="Email:" GridPane.rowIndex="1" />
+                                                <TextField fx:id="emailField" prefWidth="200.0"
+                                                           GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                <Label text="Age:" GridPane.rowIndex="2" />
+                                                <TextField fx:id="ageField" prefWidth="80.0"
+                                                           GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                            </children>
+                                        </GridPane>
+                                        <Separator />
+                                        <Label styleClass="section-title" text="Dietary Preferences" />
+                                        <TextArea fx:id="dietaryPrefsArea" prefHeight="60.0"
+                                                  promptText="e.g., Vegetarian, Vegan, etc." />
+                                        <Label styleClass="section-title" text="Allergens" />
+                                        <TextArea fx:id="allergensArea" prefHeight="60.0"
+                                                  promptText="e.g., Nuts, Dairy, Gluten, etc." />
+                                        <Label styleClass="section-title" text="Meal Preferences" />
+                                        <TextField fx:id="mealPrefsField" prefWidth="200.0"
+                                                   promptText="e.g., High Protein, Low Carb, etc." />
+                                        <Button onAction="#handleSaveProfile" styleClass="save-profile-btn"
+                                                text="Save Changes" />
+                                    </children>
+                                </VBox>
+                                <VBox prefWidth="200.0" spacing="10.0">
+                                    <children>
+                                        <Label styleClass="section-title" text="Order History" />
+                                        <ScrollPane fitToWidth="true" prefHeight="200.0">
+                                            <content>
+                                                <VBox fx:id="orderHistoryContainer" spacing="5.0">
+                                                    <padding>
+                                                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                                    </padding>
+                                                </VBox>
+                                            </content>
+                                        </ScrollPane>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </HBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="0.0" />
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>
