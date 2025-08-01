@@ -9,7 +9,6 @@ import scalafx.collections.ObservableBuffer
 import scalafx.stage.Modality.ApplicationModal
 import scalafx.stage.Stage
 import sam.model.Meal
-import sam.view.{AboutController, WelcomeController}
 import java.net.URL
 
 object MainApp extends JFXApp3:

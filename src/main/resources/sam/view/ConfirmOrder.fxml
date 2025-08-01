@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.ConfirmOrderController">
+    <children>
+        <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="15.0"
+              AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <Label styleClass="confirm-title" text="Confirm Your Order" />
+                <VBox alignment="CENTER" maxWidth="400.0" spacing="10.0" styleClass="confirm-container">
+                    <children>
+                        <VBox spacing="5.0">
+                            <children>
+                                <Label styleClass="section-title" text="Table Number" />
+                                <ComboBox fx:id="tableNumberCombo" prefWidth="150.0"
+                                          promptText="Select table" />
+                            </children>
+                        </VBox>
+                        <Separator />
+                        <VBox spacing="10.0">
+                            <children>
+                                <Label styleClass="section-title" text="Order Summary" />
+                                <ScrollPane fitToWidth="true" prefHeight="100.0">
+                                    <content>
+                                        <VBox fx:id="orderSummaryContainer" spacing="5.0">
+                                            <padding>
+                                                <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                            </padding>
+                                        </VBox>
+                                    </content>
+                                </ScrollPane>
+                                <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                                    <children>
+                                        <Label styleClass="total-label" text="Total:" />
+                                        <Label fx:id="finalTotalLabel" styleClass="total-value" text="\$0.00" />
+                                    </children>
+                                </HBox>
+                                <HBox alignment="CENTER" spacing="5.0">
+                                    <children>
+                                        <Label text="Estimated time:" />
+                                        <Label fx:id="estimatedTimeLabel" styleClass="time-estimate" text="0 min" />
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <Label fx:id="errorLabel" styleClass="error-label" />
+                        <HBox alignment="CENTER" spacing="10.0">
+                            <children>
+                                <Button onAction="#handleBack" styleClass="back-button" text="Back to Cart" />
+                                <Button onAction="#handleConfirmOrder" styleClass="confirm-order-btn"
+                                        text="Place Order" />
+                            </children>
+                        </HBox>
+                    </children>
+                    <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                    </padding>
+                </VBox>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
