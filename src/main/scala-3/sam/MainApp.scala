@@ -8,13 +8,13 @@ import scalafx.Includes.*
 import scalafx.collections.ObservableBuffer
 import scalafx.stage.Modality.ApplicationModal
 import scalafx.stage.Stage
-import sam.model.Food
+import sam.model.Meal
 import sam.view.{AboutController, WelcomeController}
 import java.net.URL
 
 object MainApp extends JFXApp3:
   var rootPane: Option[javafx.scene.layout.BorderPane] = None
-  val myfood: ObservableBuffer[Food] = ObservableBuffer() //empty collection
+  val myfood: ObservableBuffer[Meal] = ObservableBuffer() //empty collection
   override def start(): Unit = {
     val rootLayoutResource: URL = getClass.getResource("/sam/view/RootLayout.fxml")
     val loader = new FXMLLoader(rootLayoutResource)

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.FoodCatalogController">
+    <children>
+        <VBox prefHeight="400.0" prefWidth="600.0" AnchorPane.bottomAnchor="0.0"
+              AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" prefHeight="40.0" spacing="10.0" styleClass="header">
+                    <children>
+                        <Label styleClass="page-title" text="Sam's Cafe Menu" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="cartCountLabel" onAction="#handleViewCart"
+                                styleClass="cart-button" text="Cart (0)" />
+                        <Button onAction="#handleProfile" styleClass="profile-button" text="Profile" />
+                        <Button onAction="#handleLogout" styleClass="logout-button" text="Logout" />
+                    </children>
+                    <padding>
+                        <Insets left="10.0" right="10.0" />
+                    </padding>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="10.0" styleClass="filter-bar">
+                    <children>
+                        <TextField fx:id="searchField" prefWidth="150.0" promptText="Search meals..."
+                                   styleClass="search-field" />
+                        <ComboBox fx:id="tagFilterCombo" prefWidth="100.0" promptText="Filter by tag" />
+                        <Label text="Cal:" />
+                        <Slider fx:id="minCaloriesSlider" prefWidth="80.0" />
+                        <Label text="-" />
+                        <Slider fx:id="maxCaloriesSlider" prefWidth="80.0" />
+                        <Label fx:id="calorieRangeLabel" text="0 - 1000 cal" />
+                    </children>
+                    <padding>
+                        <Insets left="10.0" right="10.0" />
+                    </padding>
+                </HBox>
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" VBox.vgrow="ALWAYS">
+                    <content>
+                        <GridPane fx:id="mealsGrid" hgap="10.0" vgap="10.0">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50.0" />
+                                <ColumnConstraints percentWidth="50.0" />
+                            </columnConstraints>
+                            <padding>
+                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                            </padding>
+                        </GridPane>
+                    </content>
+                </ScrollPane>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>
