@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/11.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="sam.view.NutritionStatsController">
+    <children>
+        <ScrollPane fitToWidth="true"
+                    AnchorPane.bottomAnchor="0.0"
+                    AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0"
+                    AnchorPane.topAnchor="0.0">
+            <content>
+                <VBox spacing="10.0" styleClass="bmi-container">
+                    <children>
+                        <!-- Compact Header -->
+                        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="page-header">
+                            <children>
+                                <Label styleClass="page-title" text="Nutrition Analytics Dashboard">
+                                    <font>
+                                        <Font name="System Bold" size="16.0"/>
+                                    </font>
+                                </Label>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button onAction="#handleBack" styleClass="back-button" text="← Back"/>
+                            </children>
+                            <padding>
+                                <Insets bottom="6.0" left="12.0" right="12.0" top="6.0"/>
+                            </padding>
+                        </HBox>
+
+                        <!-- Stats Grid -->
+                        <GridPane hgap="15.0" vgap="15.0" styleClass="stats-grid">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.0" halignment="CENTER"/>
+                                <ColumnConstraints percentWidth="33.0" halignment="CENTER"/>
+                                <ColumnConstraints percentWidth="33.0" halignment="CENTER"/>
+                            </columnConstraints>
+                            <rowConstraints>
+                                <RowConstraints/>
+                                <RowConstraints/>
+                            </rowConstraints>
+
+                            <children>
+                                <VBox alignment="CENTER" styleClass="stat-card primary-stat"
+                                      GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label fx:id="totalOrdersLabel" styleClass="stat-number" text="0"/>
+                                        <Label styleClass="stat-label" text="Total Orders"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER" styleClass="stat-card calories-stat"
+                                      GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label fx:id="totalCaloriesLabel" styleClass="stat-number" text="0"/>
+                                        <Label styleClass="stat-label" text="Total Calories"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER" styleClass="stat-card average-stat"
+                                      GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                    <children>
+                                        <Label fx:id="avgCaloriesLabel" styleClass="stat-number" text="0"/>
+                                        <Label styleClass="stat-label" text="Avg Calories/Meal"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER" styleClass="stat-card protein-stat"
+                                      GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label fx:id="totalProteinLabel" styleClass="stat-number" text="0g"/>
+                                        <Label styleClass="stat-label" text="Total Protein"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER" styleClass="stat-card fat-stat"
+                                      GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label fx:id="totalFatLabel" styleClass="stat-number" text="0g"/>
+                                        <Label styleClass="stat-label" text="Total Fat"/>
+                                    </children>
+                                </VBox>
+
+                                <VBox alignment="CENTER" styleClass="stat-card carbs-stat"
+                                      GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                    <children>
+                                        <Label fx:id="totalCarbsLabel" styleClass="stat-number" text="0g"/>
+                                        <Label styleClass="stat-label" text="Total Carbs"/>
+                                    </children>
+                                </VBox>
+                            </children>
+                        </GridPane>
+
+                        <!-- Health Score -->
+                        <VBox spacing="10.0" styleClass="health-score-card">
+                            <children>
+                                <Label styleClass="card-title" text="Health Score Analysis"/>
+                                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                                    <children>
+                                        <VBox alignment="CENTER">
+                                            <children>
+                                                <Label fx:id="healthScoreLabel" styleClass="health-score-number" text="0/100"/>
+                                                <Label text="Health Score"/>
+                                            </children>
+                                        </VBox>
+                                        <VBox HBox.hgrow="ALWAYS">
+                                            <children>
+                                                <Label text="Progress:"/>
+                                                <ProgressBar fx:id="healthScoreBar" prefWidth="200.0" progress="0.0"
+                                                             styleClass="health-progress-bar"/>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </HBox>
+                                <Label styleClass="health-description"
+                                       text="Calculated based on balanced nutrition intake, calorie management, and dietary variety."
+                                       wrapText="true"/>
+                            </children>
+                        </VBox>
+
+                        <!-- Chart -->
+                        <VBox spacing="10.0" styleClass="chart-card">
+                            <children>
+                                <Label styleClass="card-title" text="Nutrition Trends"/>
+                                <LineChart fx:id="nutritionChart" prefHeight="250.0">
+                                    <xAxis>
+                                        <CategoryAxis side="BOTTOM"/>
+                                    </xAxis>
+                                    <yAxis>
+                                        <NumberAxis side="LEFT"/>
+                                    </yAxis>
+                                </LineChart>
+                            </children>
+                        </VBox>
+                    </children>
+
+                    <padding>
+                        <Insets bottom="12.0" left="12.0" right="12.0" top="8.0"/>
+                    </padding>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </children>
+</AnchorPane>
