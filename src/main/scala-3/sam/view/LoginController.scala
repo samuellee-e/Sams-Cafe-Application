@@ -13,11 +13,14 @@ class LoginController {
   @FXML
   def initialize(): Unit = {
     errorLabel.setText("")
+    // Pre-fill for demo purposes
+    emailField.setText("sam@gmail.com")
+    passwordField.setText("123456")
   }
 
   @FXML
   def handleLogin(action: ActionEvent): Unit = {
-    val email = emailField.getText
+    val email = emailField.getText.trim
     val password = passwordField.getText
 
     if (email.isEmpty || password.isEmpty) {
@@ -30,5 +33,15 @@ class LoginController {
     } else {
       errorLabel.setText("Invalid email or password")
     }
+  }
+
+  @FXML
+  def handleRegister(action: ActionEvent): Unit = {
+    MainApp.showRegister()
+  }
+
+  @FXML
+  def handleBackToWelcome(action: ActionEvent): Unit = {
+    MainApp.showWelcome()
   }
 }
