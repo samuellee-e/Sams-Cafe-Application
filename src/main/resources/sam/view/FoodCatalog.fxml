@@ -11,7 +11,7 @@
             <children>
                 <HBox alignment="CENTER_LEFT" prefHeight="40.0" spacing="10.0" styleClass="header">
                     <children>
-                        <Label styleClass="page-title" text="Sam's Cafe Menu" />
+                        <Label styleClass="menu-title" text="Sam's Cafe Menu" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Button fx:id="cartCountLabel" onAction="#handleViewCart"
                                 styleClass="cart-button" text="Cart (0)" />
