@@ -13,7 +13,7 @@ case class Admin(
                   override val name: String,
                   role: String,
                   override val isActive: Boolean,
-                  val createdDate: LocalDateTime
+                  createdDate: LocalDateTime
                 ) extends Account(id, email, password, name, isActive)
 
 

@@ -12,14 +12,14 @@ case class User(
                  override val email: String,
                  override val password: String,
                  override val name: String,
-                 val age: Int,
-                 val height: Double,
-                 val weight: Double,
-                 val dietaryPreferences: Set[String],
-                 val allergens: Set[String],
-                 val mealPreferences: String,
-                 val registrationDate: LocalDateTime,
-                 val lastLogin: Option[LocalDateTime],
+                 age: Int,
+                 height: Double,
+                 weight: Double,
+                 dietaryPreferences: Set[String],
+                 allergens: Set[String],
+                 mealPreferences: String,
+                 registrationDate: LocalDateTime,
+                 lastLogin: Option[LocalDateTime],
                  override val isActive: Boolean = true
                ) extends Account(id, email, password, name, isActive):
 
