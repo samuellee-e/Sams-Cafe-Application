@@ -11,7 +11,7 @@
             <children>
                 <HBox alignment="CENTER_LEFT" prefHeight="40.0" spacing="10.0" styleClass="header">
                     <children>
-                        <Label styleClass="page-title" text="My Order" />
+                        <Label styleClass="menu-title" text="My Order" />
                         <Region HBox.hgrow="ALWAYS" />
                         <Button onAction="#handleContinueShopping" styleClass="continue-shopping-btn"
                                 text="Continue Shopping" />

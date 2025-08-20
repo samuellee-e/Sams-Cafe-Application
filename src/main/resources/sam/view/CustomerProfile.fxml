@@ -1,86 +1,195 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1"
-            xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.CustomerProfileController">
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.CustomerProfileController">
     <children>
-        <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="400.0" prefWidth="600.0"
-                    AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
-                    AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+        <ScrollPane fitToWidth="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <content>
-                <VBox prefWidth="600.0" spacing="15.0">
+                <VBox minHeight="400.0" spacing="12.0" styleClass="profile-container">
                     <children>
-                        <HBox alignment="CENTER_LEFT" prefHeight="40.0" spacing="10.0" styleClass="header">
+                        <!-- Compact Header -->
+                        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="page-header">
                             <children>
-                                <Label styleClass="page-title" text="Customer Profile" />
+                                <Label styleClass="page-title" text="Profile &amp; Health Dashboard">
+                                    <font>
+                                        <Font name="System Bold" size="18.0" />
+                                    </font>
+                                </Label>
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Button onAction="#handleBack" styleClass="back-button" text="Back to Menu" />
+                                <Button onAction="#handleBack" styleClass="back-button" text="← Back" />
                             </children>
                             <padding>
-                                <Insets left="10.0" right="10.0" />
+                                <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
                             </padding>
                         </HBox>
-                        <HBox spacing="20.0">
-                            <children>
-                                <VBox spacing="10.0" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <Label styleClass="section-title" text="Personal Information" />
-                                        <GridPane hgap="10.0" vgap="10.0">
-                                            <columnConstraints>
-                                                <ColumnConstraints prefWidth="80.0" />
-                                                <ColumnConstraints />
-                                            </columnConstraints>
-                                            <rowConstraints>
-                                                <RowConstraints />
-                                                <RowConstraints />
-                                                <RowConstraints />
-                                            </rowConstraints>
+
+                        <!-- Main Content in Tabs for Better Organization -->
+                        <TabPane styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE">
+                            <tabs>
+                                <!-- Profile Tab -->
+                                <Tab styleClass="main-tab" text="Profile">
+                                    <content>
+                                        <HBox spacing="15.0" styleClass="content-container">
                                             <children>
-                                                <Label text="Name:" />
-                                                <TextField fx:id="nameField" prefWidth="200.0" GridPane.columnIndex="1" />
-                                                <Label text="Email:" GridPane.rowIndex="1" />
-                                                <TextField fx:id="emailField" prefWidth="200.0"
-                                                           GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                                <Label text="Age:" GridPane.rowIndex="2" />
-                                                <TextField fx:id="ageField" prefWidth="80.0"
-                                                           GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                            </children>
-                                        </GridPane>
-                                        <Separator />
-                                        <Label styleClass="section-title" text="Dietary Preferences" />
-                                        <TextArea fx:id="dietaryPrefsArea" prefHeight="60.0"
-                                                  promptText="e.g., Vegetarian, Vegan, etc." />
-                                        <Label styleClass="section-title" text="Allergens" />
-                                        <TextArea fx:id="allergensArea" prefHeight="60.0"
-                                                  promptText="e.g., Nuts, Dairy, Gluten, etc." />
-                                        <Label styleClass="section-title" text="Meal Preferences" />
-                                        <TextField fx:id="mealPrefsField" prefWidth="200.0"
-                                                   promptText="e.g., High Protein, Low Carb, etc." />
-                                        <Button onAction="#handleSaveProfile" styleClass="save-profile-btn"
-                                                text="Save Changes" />
-                                    </children>
-                                </VBox>
-                                <VBox prefWidth="200.0" spacing="10.0">
-                                    <children>
-                                        <Label styleClass="section-title" text="Order History" />
-                                        <ScrollPane fitToWidth="true" prefHeight="200.0">
-                                            <content>
-                                                <VBox fx:id="orderHistoryContainer" spacing="5.0">
+                                                <!-- Personal Info -->
+                                                <VBox spacing="10.0" styleClass="profile-info-card" HBox.hgrow="SOMETIMES">
+                                                    <children>
+                                                        <Label styleClass="card-title" text="Personal Info" />
+                                                        <GridPane hgap="8.0" vgap="6.0">
+                                                            <columnConstraints>
+                                                                <ColumnConstraints hgrow="NEVER" minWidth="60.0" prefWidth="70.0" />
+                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                                                            </columnConstraints>
+                                                            <children>
+                                                                <Label text="Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                                <TextField fx:id="nameField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                                <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                                <TextField fx:id="emailField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                                <Label text="Age:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                                                <TextField fx:id="ageField" editable="false" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                                <Label text="Height:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                                                <TextField fx:id="heightField" promptText="cm" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                                                                <Label text="Weight:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                                                <TextField fx:id="weightField" promptText="kg" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                                                            </children>
+                                                            <rowConstraints>
+                                                                <RowConstraints />
+                                                                <RowConstraints />
+                                                                <RowConstraints />
+                                                                <RowConstraints />
+                                                                <RowConstraints />
+                                                            </rowConstraints>
+                                                        </GridPane>
+                                                        <Button onAction="#handleSaveProfile" styleClass="primary-button" text="Update Profile" />
+                                                    </children>
                                                     <padding>
-                                                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                                                     </padding>
                                                 </VBox>
-                                            </content>
-                                        </ScrollPane>
-                                    </children>
-                                </VBox>
-                            </children>
-                        </HBox>
+
+                                                <!-- Health Dashboard -->
+                                                <VBox spacing="10.0" styleClass="health-dashboard-card" HBox.hgrow="SOMETIMES">
+                                                    <children>
+                                                        <Label styleClass="card-title" text="Health Status" />
+
+                                                        <!-- BMI Display -->
+                                                        <VBox spacing="8.0" styleClass="bmi-display">
+                                                            <children>
+                                                                <Label text="Current BMI Status:" />
+                                                                <HBox alignment="CENTER" spacing="15.0">
+                                                                    <children>
+                                                                        <VBox alignment="CENTER">
+                                                                            <children>
+                                                                                <Label fx:id="currentBMILabel" styleClass="bmi-value" text="0.0" />
+                                                                                <Label text="BMI" />
+                                                                            </children>
+                                                                        </VBox>
+                                                                        <VBox alignment="CENTER">
+                                                                            <children>
+                                                                                <Label fx:id="bmiCategoryLabel" styleClass="bmi-category" text="NORMAL" />
+                                                                                <Label text="Category" />
+                                                                            </children>
+                                                                        </VBox>
+                                                                    </children>
+                                                                </HBox>
+                                                            </children>
+                                                        </VBox>
+
+                                                        <!-- Feature Buttons -->
+                                                        <VBox spacing="6.0">
+                                                            <children>
+                                                                <Button maxWidth="Infinity" onAction="#handleBMITracker" styleClass="feature-button" text="📊 BMI Tracker" />
+                                                                <Button maxWidth="Infinity" onAction="#handleNutritionStats" styleClass="feature-button" text="📈 Nutrition Stats" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                    <padding>
+                                                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                    </padding>
+                                                </VBox>
+                                            </children>
+                                            <padding>
+                                                <Insets bottom="10.0" left="10.0" right="10.0" top="5.0" />
+                                            </padding>
+                                        </HBox>
+                                    </content>
+                                </Tab>
+
+                                <!-- Preferences Tab -->
+                                <Tab styleClass="main-tab" text="Preferences">
+                                    <content>
+                                        <VBox spacing="12.0" styleClass="content-container">
+                                            <children>
+                                                <HBox spacing="15.0">
+                                                    <children>
+                                                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="form-label" text="Dietary Preferences:" />
+                                                                <TextArea fx:id="dietaryPrefsArea" prefRowCount="2" promptText="e.g., Vegetarian, Vegan" />
+                                                            </children>
+                                                        </VBox>
+                                                        <VBox spacing="8.0" HBox.hgrow="ALWAYS">
+                                                            <children>
+                                                                <Label styleClass="form-label" text="Allergies:" />
+                                                                <TextArea fx:id="allergensArea" prefRowCount="2" promptText="e.g., Nuts, Dairy, Gluten" />
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                </HBox>
+                                                <VBox spacing="8.0">
+                                                    <children>
+                                                        <Label styleClass="form-label" text="Meal Preferences:" />
+                                                        <TextField fx:id="mealPrefsField" promptText="e.g., High Protein, Low Carb" />
+                                                    </children>
+                                                </VBox>
+                                                <Button onAction="#handleSaveProfile" styleClass="primary-button" text="Save Preferences" />
+                                            </children>
+                                            <padding>
+                                                <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
+                                            </padding>
+                                        </VBox>
+                                    </content>
+                                </Tab>
+
+                                <!-- Order History Tab -->
+                                <Tab styleClass="main-tab" text="Order History">
+                                    <content>
+                                        <VBox spacing="8.0" styleClass="content-container">
+                                            <children>
+                                                <Label styleClass="card-title" text="Recent Orders" />
+                                                <ScrollPane prefHeight="220.0">
+                                                    <content>
+                                                        <VBox fx:id="orderHistoryContainer" spacing="8.0" />
+                                                    </content>
+                                                </ScrollPane>
+                                            </children>
+                                            <padding>
+                                                <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
+                                            </padding>
+                                        </VBox>
+                                    </content>
+                                </Tab>
+                            </tabs>
+                        </TabPane>
                     </children>
                     <padding>
-                        <Insets bottom="15.0" left="15.0" right="15.0" top="0.0" />
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
                     </padding>
                 </VBox>
             </content>
