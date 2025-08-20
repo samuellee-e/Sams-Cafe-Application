@@ -7,14 +7,15 @@ import scala.util.{Try, Success, Failure}
 import java.time.LocalDateTime
 
 case class Admin(
-                  id: Option[Int],
-                  email: String,
-                  password: String,
-                  name: String,
+                  override val id: Option[Int],
+                  override val email: String,
+                  override val password: String,
+                  override val name: String,
                   role: String,
-                  isActive: Boolean,
-                  createdDate: LocalDateTime
-                ) extends Database
+                  override val isActive: Boolean,
+                  val createdDate: LocalDateTime
+                ) extends Account(id, email, password, name, isActive)
+
 
 object Admin extends Database:
   def authenticate(email: String, password: String): Option[Admin] =

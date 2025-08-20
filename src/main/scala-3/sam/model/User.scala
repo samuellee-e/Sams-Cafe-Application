@@ -8,20 +8,20 @@ import scala.util.{Try, Success, Failure}
 import java.time.LocalDateTime
 
 case class User(
-                 id: Option[Int],
-                 email: String,
-                 password: String,
-                 name: String,
-                 age: Int,
-                 height: Double,
-                 weight: Double,
-                 dietaryPreferences: Set[String],
-                 allergens: Set[String],
-                 mealPreferences: String,
-                 registrationDate: LocalDateTime,
-                 lastLogin: Option[LocalDateTime],
-                 isActive: Boolean = true
-               ) extends Database:
+                 override val id: Option[Int],
+                 override val email: String,
+                 override val password: String,
+                 override val name: String,
+                 val age: Int,
+                 val height: Double,
+                 val weight: Double,
+                 val dietaryPreferences: Set[String],
+                 val allergens: Set[String],
+                 val mealPreferences: String,
+                 val registrationDate: LocalDateTime,
+                 val lastLogin: Option[LocalDateTime],
+                 override val isActive: Boolean = true
+               ) extends Account(id, email, password, name, isActive):
 
   val nameProperty: StringProperty = StringProperty(name)
   val emailProperty: StringProperty = StringProperty(email)
