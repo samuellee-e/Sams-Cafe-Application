@@ -1356,3 +1356,10 @@
     -fx-background-size: cover;
     -fx-background-position: center;
 }
+
+.background-cafe {
+    -fx-background-image: url("/images/cafe_background.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}

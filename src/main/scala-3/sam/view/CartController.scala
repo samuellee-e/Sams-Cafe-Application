@@ -55,6 +55,7 @@ class CartController {
     val priceLabel = new Label(f"$$${item.meal.price}%.2f each")
 
     val quantitySpinner = new Spinner[Integer](1, 10, item.quantity.value)
+    quantitySpinner.getStyleClass.add("quantity-spinner-elegant")
     quantitySpinner.valueProperty().addListener((_, _, newValue) => {
       item.quantity.value = newValue.intValue()
       updateCartDisplay()
