@@ -3,56 +3,64 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
+
 <AnchorPane prefHeight="400.0" prefWidth="600.0"
             xmlns="http://javafx.com/javafx/11.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sam.view.WelcomeController">
 
     <children>
-        <VBox alignment="CENTER" spacing="18.0"
+        <!-- Root VBox with background -->
+        <VBox fx:id="rootVBox" alignment="CENTER"
               prefHeight="400.0" prefWidth="600.0"
-              styleClass="welcome-container"
               AnchorPane.topAnchor="0.0"
               AnchorPane.bottomAnchor="0.0"
               AnchorPane.leftAnchor="0.0"
-              AnchorPane.rightAnchor="0.0">
-            <children>
-                <!-- Title -->
-                <Label fx:id="welcomeLabel" text="Welcome to Sam's Cafe" styleClass="welcome-title"/>
+              AnchorPane.rightAnchor="0.0"
+              styleClass="welcome-background">
 
-                <!-- Subtitle -->
-                <Label text="Premium Dining Experience with Personalized Nutrition" styleClass="welcome-subtitle"/>
+            <!-- Inner VBox for text + buttons -->
+            <VBox fx:id="contentBox" alignment="CENTER" spacing="18.0"
+                  styleClass="welcome-container"
+                  maxWidth="400.0">
+                <children>
+                    <!-- Title -->
+                    <Label fx:id="welcomeLabel" text="Welcome to Sam's Cafe" styleClass="welcome-title"/>
 
-                <!-- Date/Time -->
-                <Label fx:id="dateTimeLabel" text="Current Date Time" styleClass="datetime-label"/>
+                    <!-- Subtitle -->
+                    <Label text="Premium Dining Experience with Personalized Nutrition" styleClass="welcome-subtitle"/>
 
-                <!-- Buttons -->
-                <VBox alignment="CENTER" spacing="12.0">
-                    <children>
-                        <Button fx:id="loginBtn" text="Customer Login"
-                                onAction="#handleLogin" prefWidth="180.0"
-                                styleClass="primary-button"/>
-                        <Button fx:id="registerBtn" text="Register New Account"
-                                onAction="#handleRegister" prefWidth="180.0"
-                                styleClass="secondary-button"/>
-                        <Button fx:id="adminBtn" text="Admin Login"
-                                onAction="#handleAdminLogin" prefWidth="180.0"
-                                styleClass="admin-button"/>
-                    </children>
-                </VBox>
+                    <!-- Date/Time -->
+                    <Label fx:id="dateTimeLabel" text="Current Date Time" styleClass="datetime-label"/>
 
-                <!-- Features -->
-                <VBox alignment="CENTER" spacing="6.0">
-                    <children>
-                        <Label text="✨ BMI Tracking &amp; Personalized Meal Recommendations" styleClass="feature-text"/>
-                        <Label text="📊 Advanced Nutrition Analytics &amp; Statistics" styleClass="feature-text"/>
-                        <Label text="🍽️ Smart Menu with Dietary Preferences" styleClass="feature-text"/>
-                    </children>
-                </VBox>
-            </children>
-            <padding>
-                <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
-            </padding>
+                    <!-- Buttons -->
+                    <VBox alignment="CENTER" spacing="12.0">
+                        <children>
+                            <Button fx:id="loginBtn" text="Customer Login"
+                                    onAction="#handleLogin" prefWidth="180.0"
+                                    styleClass="primary-button"/>
+                            <Button fx:id="registerBtn" text="Register New Account"
+                                    onAction="#handleRegister" prefWidth="180.0"
+                                    styleClass="secondary-button"/>
+                            <Button fx:id="adminBtn" text="Admin Login"
+                                    onAction="#handleAdminLogin" prefWidth="180.0"
+                                    styleClass="admin-button"/>
+                        </children>
+                    </VBox>
+
+                    <!-- Features -->
+                    <VBox alignment="CENTER" spacing="6.0">
+                        <children>
+                            <Label text="✨ BMI Tracking &amp; Personalized Meal Recommendations" styleClass="feature-text"/>
+                            <Label text="📊 Advanced Nutrition Analytics &amp; Statistics" styleClass="feature-text"/>
+                            <Label text="🍽️ Smart Menu with Dietary Preferences" styleClass="feature-text"/>
+                        </children>
+                    </VBox>
+                </children>
+                <padding>
+                    <Insets top="15.0" right="15.0" bottom="15.0" left="15.0"/>
+                </padding>
+            </VBox>
         </VBox>
     </children>
 </AnchorPane>
