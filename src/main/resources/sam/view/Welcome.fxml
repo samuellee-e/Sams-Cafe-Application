@@ -20,15 +20,15 @@
               styleClass="welcome-background">
 
             <!-- Inner VBox for text + buttons -->
-            <VBox fx:id="contentBox" alignment="CENTER" spacing="18.0"
+            <VBox fx:id="contentBox" alignment="CENTER"
                   styleClass="welcome-container"
-                  maxWidth="400.0">
+                  prefHeight="380.0" prefWidth="480.0" maxHeight="380.0" maxWidth="480.0" spacing="15.0">
                 <children>
                     <!-- Title -->
                     <Label fx:id="welcomeLabel" text="Welcome to Sam's Cafe" styleClass="welcome-title"/>
 
                     <!-- Subtitle -->
-                    <Label text="Premium Dining Experience with Personalized Nutrition" styleClass="welcome-subtitle"/>
+                    <Label text="Premium Dining Experience" styleClass="welcome-subtitle"/>
 
                     <!-- Date/Time -->
                     <Label fx:id="dateTimeLabel" text="Current Date Time" styleClass="datetime-label"/>
@@ -44,16 +44,7 @@
                                     styleClass="secondary-button"/>
                             <Button fx:id="adminBtn" text="Admin Login"
                                     onAction="#handleAdminLogin" prefWidth="180.0"
-                                    styleClass="admin-button"/>
-                        </children>
-                    </VBox>
-
-                    <!-- Features -->
-                    <VBox alignment="CENTER" spacing="6.0">
-                        <children>
-                            <Label text="✨ BMI Tracking &amp; Personalized Meal Recommendations" styleClass="feature-text"/>
-                            <Label text="📊 Advanced Nutrition Analytics &amp; Statistics" styleClass="feature-text"/>
-                            <Label text="🍽️ Smart Menu with Dietary Preferences" styleClass="feature-text"/>
+                                    styleClass="secondary-button"/>
                         </children>
                     </VBox>
                 </children>
