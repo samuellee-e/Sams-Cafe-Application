@@ -76,7 +76,7 @@
 
 
 .welcome-title {
-    -fx-text-fill: #3a1c06;
+    -fx-text-fill: #181b23;
     -fx-font-size: 34px;
     -fx-font-weight: bold;
     -fx-font-family: "Nunito Bold", "Segoe UI", "Roboto", sans-serif;
@@ -84,7 +84,7 @@
 }
 
 .welcome-subtitle {
-    -fx-text-fill: #3a1c06;
+    -fx-text-fill: #181b23;
     -fx-font-size: 16px;
     -fx-font-family: "Segoe UI", "Roboto", sans-serif;
     -fx-opacity: 0.9;
@@ -1358,7 +1358,7 @@
 }
 
 .background-cafe {
-    -fx-background-image: url("/images/cafe_background.jpg");
+    -fx-background-image: url("/images/cafe_bg2.jpg");
     -fx-background-repeat: no-repeat;
     -fx-background-size: cover;
     -fx-background-position: center;
