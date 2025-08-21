@@ -249,6 +249,21 @@
     -fx-background-color: #A0522D;
 }
 
+.confirm-profile-button {
+    -fx-background-color: #CD853F;
+    -fx-text-fill: #FFF8E7;
+    -fx-font-weight: bold;
+    -fx-padding: 8px 16px;
+    -fx-background-radius: 6px;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.confirm-profile-button:hover {
+    -fx-background-color: #A0522D;
+}
+
+
 .back-button, .neutral-button, .continue-shopping-btn {
     -fx-background-color: #D2B48C;
     -fx-text-fill: #8B4513;

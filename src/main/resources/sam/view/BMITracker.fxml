@@ -1,179 +1,159 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.BMITrackerController">
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="background-cafe" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.BMITrackerController">
     <children>
-        <ScrollPane fitToWidth="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-            <content>
-                <VBox spacing="10.0" styleClass="bmi-container">
-                    <children>
-                        <!-- Compact Header -->
-                        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="page-header">
-                            <children>
-                                <Label styleClass="page-title" text="BMI Tracker &amp; Analytics">
-                                    <font>
-                                        <Font name="System Bold" size="16.0" />
-                                    </font>
-                                </Label>
-                                <Region HBox.hgrow="ALWAYS" />
-                                <Button onAction="#handleBack" styleClass="back-button" text="← Back" />
-                            </children>
-                            <padding>
-                                <Insets bottom="6.0" left="12.0" right="12.0" top="6.0" />
-                            </padding>
-                        </HBox>
-
-                        <!-- Current BMI Status Bar -->
-                        <HBox spacing="20.0" alignment="CENTER" styleClass="current-bmi-card">
-                            <children>
-                                <VBox alignment="CENTER" spacing="2.0">
-                                    <children>
-                                        <Label fx:id="currentBMILabel" styleClass="bmi-value" text="0.0" />
-                                        <Label text="BMI" styleClass="bmi-sublabel" />
-                                    </children>
-                                </VBox>
-                                <Separator orientation="VERTICAL" />
-                                <VBox alignment="CENTER" spacing="2.0">
-                                    <children>
-                                        <Label fx:id="currentCategoryLabel" styleClass="bmi-category" text="NORMAL" />
-                                        <Label text="Status" styleClass="bmi-sublabel" />
-                                    </children>
-                                </VBox>
-                                <Separator orientation="VERTICAL" />
-                                <VBox spacing="4.0" HBox.hgrow="ALWAYS">
-                                    <children>
-                                        <HBox spacing="8.0" alignment="CENTER_LEFT">
-                                            <children>
-                                                <Label text="Height:" minWidth="50.0" />
-                                                <TextField fx:id="heightField" promptText="cm" prefWidth="60.0" />
-                                                <Label text="Weight:" minWidth="50.0" />
-                                                <TextField fx:id="weightField" promptText="kg" prefWidth="60.0" />
-                                            </children>
-                                        </HBox>
-                                        <HBox>
-                                            <children>
-                                                <Region HBox.hgrow="ALWAYS" />
-                                                <Button onAction="#handleUpdateBMI" styleClass="primary-button" text="Update BMI" />
-                                            </children>
-                                        </HBox>
-                                    </children>
-                                </VBox>
-                            </children>
-                            <padding>
-                                <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
-                            </padding>
-                        </HBox>
-
-                        <!-- Main Content Tabs -->
-                        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tab-pane" VBox.vgrow="ALWAYS">
-                            <tabs>
-                                <!-- Overview Tab -->
-                                <Tab text="Overview" styleClass="main-tab">
-                                    <content>
-                                        <ScrollPane fitToWidth="true">
-                                            <content>
-                                                <VBox spacing="15.0" styleClass="content-container">
-                                                    <children>
-                                                        <!-- Health Recommendations (Visual Cards) -->
-                                                        <VBox fx:id="recommendationsContainer" spacing="10.0" styleClass="recommendations-section" VBox.vgrow="ALWAYS">
-                                                            <children>
-                                                                <Label styleClass="section-title" text="🎯 Personalized Health Recommendations" />
-                                                                <!-- Recommendation cards will be dynamically added here -->
-                                                            </children>
-                                                            <padding>
-                                                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
-                                                            </padding>
-                                                        </VBox>
-
-                                                        <!-- Recommended Meals (Cards) -->
-                                                        <VBox spacing="10.0" styleClass="recommended-meals-section">
-                                                            <children>
-                                                                <Label styleClass="section-title" text="🍽️ Recommended Meals for You" />
-                                                                <ScrollPane fitToHeight="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
-                                                                    <content>
-                                                                        <GridPane fx:id="recommendedMealsFlow" hgap="20.0" vgap="20.0"
-                                                                                  alignment="TOP_CENTER">
-                                                                            <columnConstraints>
-                                                                                <ColumnConstraints percentWidth="50.0" halignment="CENTER" />
-                                                                                <ColumnConstraints percentWidth="50.0" halignment="CENTER" />
-                                                                            </columnConstraints>
-                                                                        </GridPane>
-                                                                    </content>
-                                                                </ScrollPane>
-                                                            </children>
-                                                            <padding>
-                                                                <Insets bottom="8.0" left="8.0" right="8.0" top="8.0" />
-                                                            </padding>
-                                                        </VBox>
-                                                    </children>
-                                                    <padding>
-                                                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                                                    </padding>
-                                                </VBox>
-                                            </content>
-                                        </ScrollPane>
-                                    </content>
-                                </Tab>
-
-                                <!-- History Tab -->
-                                <Tab text="History" styleClass="main-tab">
-                                    <content>
-                                        <VBox spacing="10.0" styleClass="content-container">
-                                            <children>
-                                                <Label styleClass="card-title" text="BMI History &amp; Progress" />
-                                                <ListView fx:id="bmiHistoryList" prefHeight="200.0" styleClass="history-list" />
-                                                <!-- History Info -->
-                                                <HBox spacing="15.0" alignment="CENTER" styleClass="stats-summary">
-                                                    <children>
-                                                        <VBox alignment="CENTER" styleClass="stat-item">
-                                                            <children>
-                                                                <Label text="📈 Track your BMI progress over time" styleClass="info-text" />
-                                                                <Label text="Recent entries will appear above" styleClass="info-subtext" />
-                                                            </children>
-                                                        </VBox>
-                                                    </children>
-                                                    <padding>
-                                                        <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
-                                                    </padding>
-                                                </HBox>
-                                            </children>
-                                            <padding>
-                                                <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
-                                            </padding>
-                                        </VBox>
-                                    </content>
-                                </Tab>
-
-                                <!-- Insights Tab -->
-                                <Tab text="Insights" styleClass="main-tab">
-                                    <content>
-                                        <ScrollPane fitToWidth="true">
-                                            <content>
-                                                <VBox fx:id="insightsContainer" spacing="15.0" styleClass="content-container">
-                                                    <children>
-                                                        <!-- Dynamic insight cards will be added here -->
-                                                        <Label styleClass="section-title" text="📊 BMI Insights &amp; Analysis" />
-                                                    </children>
-                                                    <padding>
-                                                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
-                                                    </padding>
-                                                </VBox>
-                                            </content>
-                                        </ScrollPane>
-                                    </content>
-                                </Tab>
-                            </tabs>
-                        </TabPane>
-                    </children>
-                    <padding>
-                        <Insets bottom="12.0" left="12.0" right="12.0" top="8.0" />
-                    </padding>
-                </VBox>
-            </content>
-        </ScrollPane>
+        <!-- StackPane background with centered card -->
+        <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <!-- Centered Card Container -->
+            <VBox alignment="CENTER">
+                <children>
+                    <!-- Fixed Size Card -->
+                    <VBox maxHeight="500.0" maxWidth="700.0" minHeight="500.0" minWidth="700.0" prefHeight="500.0" prefWidth="700.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);">
+                        <children>
+                            <!-- Compact Header -->
+                            <HBox alignment="CENTER" spacing="15.0" styleClass="page-header">
+                                <children>
+                                    <Label styleClass="page-title" text="BMI Tracker &amp; Analytics">
+                                        <font>
+                                            <Font name="System Bold" size="16.0" />
+                                        </font>
+                                    </Label>
+                                    <Region HBox.hgrow="ALWAYS" />
+                                </children>
+                                <padding>
+                                    <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                                </padding>
+                            </HBox>
+                            <!-- Main TabPane with fixed size -->
+                            <TabPane prefHeight="280.0" styleClass="main-tab-pane" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+                                <tabs>
+                                    <!-- Overview Tab -->
+                                    <Tab styleClass="main-tab" text="Overview">
+                                        <content>
+                                            <ScrollPane fitToWidth="true">
+                                                <content>
+                                                    <VBox alignment="CENTER" spacing="12.0" styleClass="content-container">
+                                                        <children>
+                                                            <!-- Current BMI Status Card -->
+                                                            <HBox alignment="CENTER" spacing="20.0" styleClass="current-bmi-card">
+                                                                <children>
+                                                                    <VBox alignment="CENTER">
+                                                                        <children>
+                                                                            <Label fx:id="currentBMILabel" styleClass="bmi-value" text="0.0" />
+                                                                            <Label styleClass="bmi-sublabel" text="BMI" />
+                                                                        </children>
+                                                                    </VBox>
+                                                                    <Separator orientation="VERTICAL" />
+                                                                    <VBox alignment="CENTER">
+                                                                        <children>
+                                                                            <Label fx:id="currentCategoryLabel" styleClass="bmi-category" text="NORMAL" />
+                                                                            <Label styleClass="bmi-sublabel" text="Status" />
+                                                                        </children>
+                                                                    </VBox>
+                                                                    <Separator orientation="VERTICAL" />
+                                                                    <VBox spacing="6.0">
+                                                                        <children>
+                                                                            <HBox alignment="CENTER" spacing="8.0">
+                                                                                <children>
+                                                                                    <Label text="Height:" />
+                                                                                    <TextField fx:id="heightField" prefWidth="60.0" promptText="cm" />
+                                                                                    <Label text="Weight:" />
+                                                                                    <TextField fx:id="weightField" prefWidth="60.0" promptText="kg" />
+                                                                                </children>
+                                                                            </HBox>
+                                                                            <Button onAction="#handleUpdateBMI" styleClass="primary-button" text="Update BMI" />
+                                                                        </children>
+                                                                    </VBox>
+                                                                </children>
+                                                                <padding>
+                                                                    <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+                                                                </padding>
+                                                            </HBox>
+                                                            <!-- Recommendations -->
+                                                            <VBox fx:id="recommendationsContainer" alignment="CENTER" spacing="10.0" styleClass="recommendations-section">
+                                                                <children>
+                                                                    <Label styleClass="section-title" text="🎯 Personalized Health Recommendations" />
+                                                                </children>
+                                                            </VBox>
+                                                            <!-- Recommended Meals -->
+                                                            <VBox alignment="CENTER" spacing="10.0" styleClass="recommended-meals-section">
+                                                                <children>
+                                                                    <Label styleClass="section-title" text="🍽️ Recommended Meals for You" />
+                                                                    <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER">
+                                                                        <content>
+                                                                            <GridPane fx:id="recommendedMealsFlow" alignment="CENTER" hgap="20.0" vgap="20.0">
+                                                                                <columnConstraints>
+                                                                                    <ColumnConstraints halignment="CENTER" percentWidth="50.0" />
+                                                                                    <ColumnConstraints halignment="CENTER" percentWidth="50.0" />
+                                                                                </columnConstraints>
+                                                                            </GridPane>
+                                                                        </content>
+                                                                    </ScrollPane>
+                                                                </children>
+                                                            </VBox>
+                                                        </children>
+                                                        <padding>
+                                                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                                                        </padding>
+                                                    </VBox>
+                                                </content>
+                                            </ScrollPane>
+                                        </content>
+                                    </Tab>
+                                    <!-- History Tab -->
+                                    <Tab styleClass="main-tab" text="History">
+                                        <content>
+                                            <VBox spacing="10.0" styleClass="content-container">
+                                                <children>
+                                                    <Label styleClass="card-title" text="BMI History &amp; Progress" />
+                                                    <ListView fx:id="bmiHistoryList" prefHeight="388.0" prefWidth="680.0" styleClass="history-list" />
+                                                </children>
+                                            </VBox>
+                                        </content>
+                                    </Tab>
+                                    <!-- Insights Tab -->
+                                    <Tab styleClass="main-tab" text="Insights">
+                                        <content>
+                                            <ScrollPane fitToWidth="true">
+                                                <content>
+                                                    <VBox fx:id="insightsContainer" spacing="12.0" styleClass="content-container">
+                                                        <children>
+                                                            <Label styleClass="section-title" text="📊 BMI Insights &amp; Analysis" />
+                                                        </children>
+                                                    </VBox>
+                                                </content>
+                                            </ScrollPane>
+                                        </content>
+                                    </Tab>
+                                </tabs>
+                            </TabPane>
+                        </children>
+                        <padding>
+                            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        </padding>
+                    </VBox>
+                </children>
+            </VBox>
+        </StackPane>
+        <!-- Back Button (top right like in CustomerProfile) -->
+        <Button onAction="#handleBack" styleClass="back-button" text="← Back" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
     </children>
 </AnchorPane>

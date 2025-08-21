@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0"
+<AnchorPane prefHeight="600.0" prefWidth="1000.0"
             xmlns="http://javafx.com/javafx/11.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sam.view.WelcomeController">
@@ -12,7 +12,7 @@
     <children>
         <!-- Root VBox with background -->
         <VBox fx:id="rootVBox" alignment="CENTER"
-              prefHeight="400.0" prefWidth="600.0"
+              prefHeight="800.0" prefWidth="1200.0"
               AnchorPane.topAnchor="0.0"
               AnchorPane.bottomAnchor="0.0"
               AnchorPane.leftAnchor="0.0"

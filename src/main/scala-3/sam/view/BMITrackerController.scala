@@ -198,6 +198,16 @@ class BMITrackerController {
     gridPane.getStyleClass.add("recommendations-grid")
     gridPane.setHgap(10)
     gridPane.setVgap(10)
+    gridPane.setAlignment(javafx.geometry.Pos.CENTER) // Center the grid content
+
+    // Add column constraints to ensure equal width and centered content
+    val col1 = new ColumnConstraints()
+    col1.setPercentWidth(50)
+    col1.setHalignment(javafx.geometry.HPos.CENTER)
+    val col2 = new ColumnConstraints()
+    col2.setPercentWidth(50)
+    col2.setHalignment(javafx.geometry.HPos.CENTER)
+    gridPane.getColumnConstraints.addAll(col1, col2)
 
     recommendations.zipWithIndex.foreach { case ((emoji, title, desc), index) =>
       val card = createRecommendationCard(emoji, title, desc, accentColor)
@@ -213,11 +223,12 @@ class BMITrackerController {
     val card = new VBox()
     card.getStyleClass.add("recommendation-card")
     card.setSpacing(5)
+    card.setAlignment(javafx.geometry.Pos.CENTER) // Center the card content
 
     // Emoji and title row
     val titleRow = new HBox()
     titleRow.setSpacing(8)
-    titleRow.setAlignment(javafx.geometry.Pos.CENTER_LEFT)
+    titleRow.setAlignment(javafx.geometry.Pos.CENTER) // Center the title row content
 
     val emojiLabel = new Label(emoji)
     emojiLabel.getStyleClass.add("recommendation-emoji")
@@ -232,6 +243,7 @@ class BMITrackerController {
     val descLabel = new Label(description)
     descLabel.getStyleClass.add("recommendation-description")
     descLabel.setWrapText(true)
+    descLabel.setAlignment(javafx.geometry.Pos.CENTER) // Center the description text
 
     card.getChildren.addAll(titleRow, descLabel)
     card

@@ -3,151 +3,163 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-<AnchorPane prefHeight="400.0" prefWidth="600.0" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.AdminDashboardController">
+
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="background-cafe" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.AdminDashboardController">
     <children>
-        <ScrollPane fitToWidth="true" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
-            <content>
-                <VBox spacing="12.0" minHeight="400.0">
+        <!-- StackPane to center the card -->
+        <StackPane AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <children>
+                <!-- Fixed Size Card inside VBox -->
+                <VBox alignment="CENTER" maxWidth="700.0" minWidth="700.0" prefWidth="700.0" maxHeight="500.0" minHeight="500.0" prefHeight="500.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);">
                     <children>
-                        <!-- Header -->
-                        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="admin-header">
+                        <!-- Compact Header -->
+                        <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="page-header">
                             <children>
-                                <Label fx:id="adminNameLabel" styleClass="admin-title" text="Admin Dashboard">
+                                <Label fx:id="adminNameLabel" styleClass="page-title" text="Admin Dashboard">
                                     <font>
                                         <Font name="System Bold" size="16.0" />
                                     </font>
                                 </Label>
                                 <Region HBox.hgrow="ALWAYS" />
-                                <Button onAction="#handleLogout" styleClass="logout-button" text="Logout" />
                             </children>
                             <padding>
-                                <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+                                <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
                             </padding>
                         </HBox>
 
-                        <!-- Compact Stats Section -->
-                        <HBox alignment="CENTER" spacing="20.0" styleClass="stats-container">
-                            <children>
-                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
+                        <!-- Scrollable Content -->
+                        <ScrollPane fitToHeight="true" fitToWidth="true" VBox.vgrow="ALWAYS">
+                            <content>
+                                <VBox spacing="12.0" styleClass="content-container">
                                     <children>
-                                        <Label fx:id="totalUsersLabel" styleClass="stat-number" text="0" />
-                                        <Label styleClass="stat-label" text="Users" />
-                                    </children>
-                                    <padding>
-                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
-                                    </padding>
-                                </HBox>
-                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
-                                    <children>
-                                        <Label fx:id="totalMealsLabel" styleClass="stat-number" text="0" />
-                                        <Label styleClass="stat-label" text="Meals" />
-                                    </children>
-                                    <padding>
-                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
-                                    </padding>
-                                </HBox>
-                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
-                                    <children>
-                                        <Label fx:id="totalOrdersLabel" styleClass="stat-number" text="0" />
-                                        <Label styleClass="stat-label" text="Orders" />
-                                    </children>
-                                    <padding>
-                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
-                                    </padding>
-                                </HBox>
-                            </children>
-                            <padding>
-                                <Insets bottom="10.0" left="20.0" right="20.0" top="5.0" />
-                            </padding>
-                        </HBox>
-
-                        <!-- Main Content -->
-                        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tab-pane" minHeight="300.0">
-                            <tabs>
-                                <Tab fx:id="manageMealsTab" text="Manage Meals" styleClass="main-tab">
-                                    <content>
-                                        <HBox spacing="15.0" styleClass="content-container">
+                                        <!-- Compact Stats Section -->
+                                        <HBox alignment="CENTER" spacing="20.0" styleClass="stats-container">
                                             <children>
-                                                <!-- Meals List -->
-                                                <VBox spacing="8.0" prefWidth="220.0" styleClass="list-section">
+                                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
                                                     <children>
-                                                        <Label styleClass="section-title" text="Meals" />
-                                                        <ListView fx:id="mealsListView" prefHeight="250.0" styleClass="meals-list" />
+                                                        <Label fx:id="totalUsersLabel" styleClass="stat-number" text="0" />
+                                                        <Label styleClass="stat-label" text="Users" />
                                                     </children>
-                                                </VBox>
-
-                                                <!-- Meal Details Form -->
-                                                <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="form-section">
+                                                    <padding>
+                                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+                                                    </padding>
+                                                </HBox>
+                                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
                                                     <children>
-                                                        <Label styleClass="section-title" text="Meal Details" />
-
-                                                        <VBox spacing="8.0">
-                                                            <children>
-                                                                <GridPane hgap="10.0" vgap="8.0" styleClass="form-grid">
-                                                                    <columnConstraints>
-                                                                        <ColumnConstraints hgrow="NEVER" minWidth="60.0" prefWidth="65.0" />
-                                                                        <ColumnConstraints hgrow="ALWAYS" minWidth="100.0" prefWidth="130.0" />
-                                                                        <ColumnConstraints hgrow="NEVER" minWidth="55.0" prefWidth="60.0" />
-                                                                        <ColumnConstraints hgrow="ALWAYS" minWidth="80.0" prefWidth="100.0" />
-                                                                    </columnConstraints>
-                                                                    <children>
-                                                                        <!-- Row 1: Name and Price -->
-                                                                        <Label text="Name:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                                                                        <TextField fx:id="mealNameField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-                                                                        <Label text="Price:" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="0" />
-                                                                        <TextField fx:id="mealPriceField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="0" />
-
-                                                                        <!-- Row 2: Calories and Protein -->
-                                                                        <Label text="Calories:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                                                                        <TextField fx:id="mealCaloriesField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                                                                        <Label text="Protein:" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="1" />
-                                                                        <TextField fx:id="mealProteinField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-
-                                                                        <!-- Row 3: Fat and Carbs -->
-                                                                        <Label text="Fat:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                                                                        <TextField fx:id="mealFatField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                                                                        <Label text="Carbs:" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="2" />
-                                                                        <TextField fx:id="mealCarbsField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="2" />
-
-                                                                        <!-- Row 4: Tags (spans columns) -->
-                                                                        <Label text="Tags:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                                                        <TextField fx:id="mealTagsField" promptText="comma,separated" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
-
-                                                                        <!-- Row 5: BMI (spans columns) -->
-                                                                        <Label text="BMI Range:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                                                                        <TextField fx:id="mealBMIField" promptText="all,normal,overweight" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4" />
-                                                                    </children>
-                                                                </GridPane>
-
-                                                                <Label text="Description:" styleClass="form-label" />
-                                                                <TextArea fx:id="mealDescField" prefRowCount="3" wrapText="true" styleClass="form-textarea" />
-
-                                                                <HBox spacing="10.0" styleClass="button-group">
-                                                                    <children>
-                                                                        <Button onAction="#handleAddMeal" styleClass="success-button" text="Add Meal" />
-                                                                        <Button onAction="#handleUpdateMeal" styleClass="primary-button" text="Update" />
-                                                                        <Button onAction="#handleDeleteMeal" styleClass="danger-button" text="Delete" />
-                                                                    </children>
-                                                                </HBox>
-                                                            </children>
-                                                        </VBox>
+                                                        <Label fx:id="totalMealsLabel" styleClass="stat-number" text="0" />
+                                                        <Label styleClass="stat-label" text="Meals" />
                                                     </children>
-                                                </VBox>
+                                                    <padding>
+                                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+                                                    </padding>
+                                                </HBox>
+                                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
+                                                    <children>
+                                                        <Label fx:id="totalOrdersLabel" styleClass="stat-number" text="0" />
+                                                        <Label styleClass="stat-label" text="Orders" />
+                                                    </children>
+                                                    <padding>
+                                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+                                                    </padding>
+                                                </HBox>
                                             </children>
                                             <padding>
-                                                <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
+                                                <Insets bottom="10.0" left="20.0" right="20.0" top="5.0" />
                                             </padding>
                                         </HBox>
-                                    </content>
-                                </Tab>
-                            </tabs>
-                        </TabPane>
+
+                                        <!-- Main Content -->
+                                        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tab-pane" minHeight="300.0">
+                                            <tabs>
+                                                <Tab fx:id="manageMealsTab" text="Manage Meals" styleClass="main-tab">
+                                                    <content>
+                                                        <ScrollPane fitToWidth="true" fitToHeight="false">
+                                                            <content>
+                                                                <HBox spacing="15.0" styleClass="content-container">
+                                                                    <children>
+                                                                        <!-- Meals List -->
+                                                                        <VBox spacing="8.0" prefWidth="220.0" styleClass="list-section">
+                                                                            <children>
+                                                                                <Label styleClass="section-title" text="Meals" />
+                                                                                <ListView fx:id="mealsListView" prefHeight="250.0" styleClass="meals-list" />
+                                                                            </children>
+                                                                        </VBox>
+
+                                                                        <!-- Meal Details Form -->
+                                                                        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="form-section">
+                                                                            <children>
+                                                                                <Label styleClass="section-title" text="Meal Details" />
+                                                                                <VBox spacing="8.0">
+                                                                                    <children>
+                                                                                        <GridPane hgap="10.0" vgap="8.0" styleClass="form-grid">
+                                                                                            <columnConstraints>
+                                                                                                <ColumnConstraints hgrow="NEVER" minWidth="60.0" prefWidth="65.0" />
+                                                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="100.0" prefWidth="130.0" />
+                                                                                                <ColumnConstraints hgrow="NEVER" minWidth="55.0" prefWidth="60.0" />
+                                                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="80.0" prefWidth="100.0" />
+                                                                                            </columnConstraints>
+                                                                                            <children>
+                                                                                                <!-- Row 1: Name and Price -->
+                                                                                                <Label text="Name:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                                                                                <TextField fx:id="mealNameField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                                                                                <Label text="Price:" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                                                                                <TextField fx:id="mealPriceField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                                                                                                <!-- Row 2: Calories and Protein -->
+                                                                                                <Label text="Calories:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                                                                                <TextField fx:id="mealCaloriesField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                                                                                                <Label text="Protein:" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                                                                                <TextField fx:id="mealProteinField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                                                                                                <!-- Row 3: Fat and Carbs -->
+                                                                                                <Label text="Fat:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                                                                                                <TextField fx:id="mealFatField" styleClass="form-field" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                                                                                                <Label text="Carbs:" styleClass="form-label" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                                                                                                <TextField fx:id="mealCarbsField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                                                                                                <!-- Row 4: Tags -->
+                                                                                                <Label text="Tags:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                                                                                                <TextField fx:id="mealTagsField" promptText="comma,separated" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
+                                                                                                <!-- Row 5: BMI Range -->
+                                                                                                <Label text="BMI Range:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
+                                                                                                <TextField fx:id="mealBMIField" promptText="all,normal,overweight" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4" />
+                                                                                            </children>
+                                                                                        </GridPane>
+                                                                                        <Label text="Description:" styleClass="form-label" />
+                                                                                        <TextArea fx:id="mealDescField" prefRowCount="3" wrapText="true" styleClass="form-textarea" />
+                                                                                        <HBox spacing="10.0" styleClass="button-group">
+                                                                                            <children>
+                                                                                                <Button onAction="#handleAddMeal" styleClass="success-button" text="Add Meal" />
+                                                                                                <Button onAction="#handleUpdateMeal" styleClass="primary-button" text="Update" />
+                                                                                                <Button onAction="#handleDeleteMeal" styleClass="danger-button" text="Delete" />
+                                                                                            </children>
+                                                                                        </HBox>
+                                                                                    </children>
+                                                                                </VBox>
+                                                                            </children>
+                                                                        </VBox>
+                                                                    </children>
+                                                                    <padding>
+                                                                        <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
+                                                                    </padding>
+                                                                </HBox>
+                                                            </content>
+                                                        </ScrollPane>
+                                                    </content>
+                                                </Tab>
+                                            </tabs>
+                                        </TabPane>
+                                    </children>
+                                    <padding>
+                                        <Insets bottom="12.0" left="12.0" right="12.0" top="8.0" />
+                                    </padding>
+                                </VBox>
+                            </content>
+                        </ScrollPane>
                     </children>
                     <padding>
-                        <Insets bottom="20.0" />
+                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
                     </padding>
                 </VBox>
-            </content>
-        </ScrollPane>
+            </children>
+        </StackPane>
+        <Button layoutX="20.0" layoutY="20.0" onAction="#handleLogout" styleClass="logout-button" text="Logout" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
     </children>
 </AnchorPane>

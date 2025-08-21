@@ -16,7 +16,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="600.0" prefWidth="800.0" styleClass="welcome-background" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.RegisterController">
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="welcome-background" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.RegisterController">
     <children>
         <!-- StackPane fills the AnchorPane -->
         <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
@@ -102,6 +102,6 @@
         </StackPane>
 
         <!-- Back to Welcome button fixed at top-right -->
-        <Button onAction="#handleBackToWelcome" styleClass="back-button" text="← Back" AnchorPane.rightAnchor="10.0" AnchorPane.topAnchor="10.0" />
+        <Button onAction="#handleBackToWelcome" styleClass="back-button" text="← Back" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="10.0" />
     </children>
 </AnchorPane>
