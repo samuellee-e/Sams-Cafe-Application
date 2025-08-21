@@ -146,7 +146,7 @@
         </ScrollPane>
 
         <!-- Floating Back Button at top-right -->
-        <Button onAction="#handleBack" styleClass="back-btn-elegant" text="← Back"
+        <Button onAction="#handleBack" styleClass="back-button" text="← Back"
                 AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
     </children>
 </AnchorPane>

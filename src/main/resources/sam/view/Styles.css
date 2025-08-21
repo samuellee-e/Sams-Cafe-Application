@@ -264,7 +264,7 @@
 }
 
 
-.back-button, .neutral-button, .continue-shopping-btn {
+.neutral-button, .continue-shopping-btn {
     -fx-background-color: #D2B48C;
     -fx-text-fill: #8B4513;
     -fx-font-weight: bold;
@@ -273,7 +273,7 @@
     -fx-cursor: hand;
 }
 
-.back-button:hover, .neutral-button:hover, .continue-shopping-btn:hover {
+.neutral-button:hover, .continue-shopping-btn:hover {
     -fx-background-color: #C19A6B;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 4, 0, 0, 1);
 }
@@ -396,7 +396,7 @@
 
 /* ========== STATISTICS ========== */
 .stats-container, .stats-summary {
-    -fx-background-color: #F0E68C;
+    -fx-background-color: #181b23;
     -fx-padding: 15px;
     -fx-background-radius: 8px;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 4, 0, 0, 1);
@@ -1133,7 +1133,7 @@
     -fx-pref-width: 800;
 }
 
-.back-btn-elegant {
+.back-button, .continue-shopping-btn {
     -fx-background-color: linear-gradient(to bottom, #f9f6f0 0%, #c3b6ab 100%);
     -fx-text-fill: #534216;
     -fx-font-weight: bold;
@@ -1143,8 +1143,9 @@
     -fx-cursor: hand;
     -fx-effect: dropshadow(gaussian, rgba(139, 105, 70, 0.4), 6, 0.4, 0, 3);
 }
-.back-btn-elegant:hover {
-    -fx-background-color: linear-gradient(to bottom, #9d7755 0%, #8b6946 100%);
+.back-button:hover, .continue-shopping-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, #9d7755 0%, #231c06 100%);
+    -fx-text-fill: #faf4e1;
     -fx-scale-y: 1.05;
     -fx-scale-x: 1.05;
 }

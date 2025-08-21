@@ -116,10 +116,10 @@
                                                                                                 <TextField fx:id="mealCarbsField" styleClass="form-field" GridPane.columnIndex="3" GridPane.rowIndex="2" />
                                                                                                 <!-- Row 4: Tags -->
                                                                                                 <Label text="Tags:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                                                                                                <TextField fx:id="mealTagsField" promptText="comma,separated" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
+                                                                                                <TextField fx:id="mealTagsField" promptText="e.g.,Vegan,Vegetarian" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
                                                                                                 <!-- Row 5: BMI Range -->
                                                                                                 <Label text="BMI Range:" styleClass="form-label" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                                                                                                <TextField fx:id="mealBMIField" promptText="all,normal,overweight" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4" />
+                                                                                                <TextField fx:id="mealBMIField" promptText="e.g.,all,normal,overweight" styleClass="form-field" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="4" />
                                                                                             </children>
                                                                                         </GridPane>
                                                                                         <Label text="Description:" styleClass="form-label" />
