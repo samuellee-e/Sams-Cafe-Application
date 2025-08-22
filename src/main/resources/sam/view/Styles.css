@@ -1447,6 +1447,8 @@
     -fx-font-weight: bold;
     -fx-text-fill: #5d4037;
 }
+
+/* ===== QUANTITY SPINNER FIX ===== */
 .quantity-spinner-elegant {
     -fx-background-color: #f9f6f0;
     -fx-background-radius: 6;
@@ -1455,15 +1457,75 @@
     -fx-border-width: 2;
 }
 
+/* Fix for the text field inside the spinner */
+.quantity-spinner-elegant .text-field {
+    -fx-text-fill: #5d4037 !important; /* Dark brown text */
+    -fx-background-color: #f9f6f0;
+    -fx-background-radius: 4;
+    -fx-border-color: transparent;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 2 4 2 4;
+}
+
+/* Ensure focused state is also visible */
+.quantity-spinner-elegant .text-field:focused {
+    -fx-text-fill: #5d4037 !important;
+    -fx-background-color: #ffffff;
+    -fx-border-color: rgba(183, 152, 117, 0.8);
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+}
+
+/* Style the arrow buttons */
 .quantity-spinner-elegant .increment-arrow-button,
 .quantity-spinner-elegant .decrement-arrow-button {
     -fx-background-color: rgba(183, 152, 117, 0.2);
     -fx-background-radius: 4;
+    -fx-border-color: rgba(183, 152, 117, 0.4);
+    -fx-border-width: 1;
 }
+
 .quantity-spinner-elegant .increment-arrow-button:hover,
 .quantity-spinner-elegant .decrement-arrow-button:hover {
     -fx-background-color: rgba(183, 152, 117, 0.4);
+    -fx-border-color: rgba(183, 152, 117, 0.6);
 }
+
+/* Style the arrows themselves - CORRECTED */
+.quantity-spinner-elegant .increment-arrow {
+    -fx-background-color: #5d4037;
+    -fx-shape: "M 0 6 L 4 2 L 8 6 Z"; /* UP arrow for increment (top button) */
+}
+
+.quantity-spinner-elegant .decrement-arrow {
+    -fx-background-color: #5d4037;
+    -fx-shape: "M 0 2 L 4 6 L 8 2 Z"; /* DOWN arrow for decrement (bottom button) */
+}
+
+/* Alternative approach - target spinner more specifically */
+.spinner {
+    -fx-background-color: #f9f6f0;
+    -fx-border-color: rgba(183, 152, 117, 0.6);
+    -fx-border-radius: 6;
+    -fx-border-width: 2;
+}
+
+.spinner .text-field {
+    -fx-text-fill: #5d4037 !important;
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+
+.spinner:focused .text-field {
+    -fx-text-fill: #5d4037 !important;
+    -fx-background-color: rgba(255, 255, 255, 0.8);
+}
+
 .add-cart-btn-elegant {
     -fx-background-color: linear-gradient(to bottom, #E6C547, #d14f18);
     -fx-text-fill: #FFF8E7;
@@ -1551,7 +1613,7 @@
 }
 /* Add subtle texture overlay */
 .background-gradient {
-    -fx-background-image: url("/images/coffee.jpg");
+    -fx-background-image: url("/images/spices.jpg");
     -fx-background-repeat: no-repeat;
     -fx-background-size: cover;
     -fx-background-position: center;
