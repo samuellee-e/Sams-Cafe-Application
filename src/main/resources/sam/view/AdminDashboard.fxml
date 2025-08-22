@@ -3,100 +3,96 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-
-<AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="background-cafe" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.AdminDashboardController">
+<AnchorPane prefHeight="800.0" prefWidth="1200.0" styleClass="background-cafe" stylesheets="@Styles.css" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.AdminDashboardController">
     <children>
         <!-- StackPane to center the card -->
         <StackPane AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
             <children>
-                <!-- Fixed Size Card inside VBox -->
-                <VBox alignment="CENTER" maxWidth="700.0" minWidth="700.0" prefWidth="700.0" maxHeight="500.0" minHeight="500.0" prefHeight="500.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);">
+                <!-- Larger Card inside VBox -->
+                <VBox alignment="CENTER" maxWidth="900.0" minWidth="900.0" prefWidth="900.0" maxHeight="650.0" minHeight="650.0" prefHeight="650.0" spacing="12.0" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);">
                     <children>
-                        <!-- Compact Header -->
+                        <!-- Header -->
                         <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="page-header">
                             <children>
                                 <Label fx:id="adminNameLabel" styleClass="page-title" text="Admin Dashboard">
                                     <font>
-                                        <Font name="System Bold" size="16.0" />
+                                        <Font name="System Bold" size="18.0" />
                                     </font>
                                 </Label>
                                 <Region HBox.hgrow="ALWAYS" />
                             </children>
                             <padding>
-                                <Insets bottom="5.0" left="10.0" right="10.0" top="5.0" />
+                                <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
                             </padding>
                         </HBox>
-
                         <!-- Scrollable Content -->
                         <ScrollPane fitToHeight="true" fitToWidth="true" VBox.vgrow="ALWAYS">
                             <content>
-                                <VBox spacing="12.0" styleClass="content-container">
+                                <VBox spacing="15.0" styleClass="content-container">
                                     <children>
-                                        <!-- Compact Stats Section -->
-                                        <HBox alignment="CENTER" spacing="20.0" styleClass="stats-container">
+                                        <!-- Stats Section -->
+                                        <HBox alignment="CENTER" spacing="25.0" styleClass="stats-container">
                                             <children>
-                                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
+                                                <HBox alignment="CENTER" spacing="8.0" styleClass="stat-card">
                                                     <children>
                                                         <Label fx:id="totalUsersLabel" styleClass="stat-number" text="0" />
                                                         <Label styleClass="stat-label" text="Users" />
                                                     </children>
                                                     <padding>
-                                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+                                                        <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
                                                     </padding>
                                                 </HBox>
-                                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
+                                                <HBox alignment="CENTER" spacing="8.0" styleClass="stat-card">
                                                     <children>
                                                         <Label fx:id="totalMealsLabel" styleClass="stat-number" text="0" />
                                                         <Label styleClass="stat-label" text="Meals" />
                                                     </children>
                                                     <padding>
-                                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+                                                        <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
                                                     </padding>
                                                 </HBox>
-                                                <HBox alignment="CENTER" spacing="5.0" styleClass="stat-card">
+                                                <HBox alignment="CENTER" spacing="8.0" styleClass="stat-card">
                                                     <children>
                                                         <Label fx:id="totalOrdersLabel" styleClass="stat-number" text="0" />
                                                         <Label styleClass="stat-label" text="Orders" />
                                                     </children>
                                                     <padding>
-                                                        <Insets bottom="8.0" left="15.0" right="15.0" top="8.0" />
+                                                        <Insets bottom="12.0" left="20.0" right="20.0" top="12.0" />
                                                     </padding>
                                                 </HBox>
                                             </children>
                                             <padding>
-                                                <Insets bottom="10.0" left="20.0" right="20.0" top="5.0" />
+                                                <Insets bottom="15.0" left="25.0" right="25.0" top="8.0" />
                                             </padding>
                                         </HBox>
-
                                         <!-- Main Content -->
-                                        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tab-pane" minHeight="300.0">
+                                        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tab-pane" minHeight="400.0">
                                             <tabs>
                                                 <Tab fx:id="manageMealsTab" text="Manage Meals" styleClass="main-tab">
                                                     <content>
                                                         <ScrollPane fitToWidth="true" fitToHeight="false">
                                                             <content>
-                                                                <HBox spacing="15.0" styleClass="content-container">
+                                                                <HBox spacing="20.0" styleClass="content-container">
                                                                     <children>
                                                                         <!-- Meals List -->
-                                                                        <VBox spacing="8.0" prefWidth="220.0" styleClass="list-section">
+                                                                        <VBox spacing="10.0" prefWidth="280.0" styleClass="list-section">
                                                                             <children>
                                                                                 <Label styleClass="section-title" text="Meals" />
-                                                                                <ListView fx:id="mealsListView" prefHeight="250.0" styleClass="meals-list" />
+                                                                                <ListView fx:id="mealsListView" prefHeight="320.0" styleClass="meals-list" />
                                                                             </children>
                                                                         </VBox>
-
                                                                         <!-- Meal Details Form -->
-                                                                        <VBox spacing="10.0" HBox.hgrow="ALWAYS" styleClass="form-section">
+                                                                        <VBox spacing="12.0" HBox.hgrow="ALWAYS" styleClass="form-section">
                                                                             <children>
                                                                                 <Label styleClass="section-title" text="Meal Details" />
-                                                                                <VBox spacing="8.0">
+                                                                                <VBox spacing="10.0">
                                                                                     <children>
-                                                                                        <GridPane hgap="10.0" vgap="8.0" styleClass="form-grid">
+                                                                                        <GridPane hgap="12.0" vgap="10.0" styleClass="form-grid">
                                                                                             <columnConstraints>
-                                                                                                <ColumnConstraints hgrow="NEVER" minWidth="60.0" prefWidth="65.0" />
-                                                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="100.0" prefWidth="130.0" />
-                                                                                                <ColumnConstraints hgrow="NEVER" minWidth="55.0" prefWidth="60.0" />
-                                                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="80.0" prefWidth="100.0" />
+                                                                                                <ColumnConstraints hgrow="NEVER" minWidth="70.0" prefWidth="80.0" />
+                                                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" prefWidth="150.0" />
+                                                                                                <ColumnConstraints hgrow="NEVER" minWidth="65.0" prefWidth="75.0" />
+                                                                                                <ColumnConstraints hgrow="ALWAYS" minWidth="100.0" prefWidth="120.0" />
                                                                                             </columnConstraints>
                                                                                             <children>
                                                                                                 <!-- Row 1: Name and Price -->
@@ -123,8 +119,8 @@
                                                                                             </children>
                                                                                         </GridPane>
                                                                                         <Label text="Description:" styleClass="form-label" />
-                                                                                        <TextArea fx:id="mealDescField" prefRowCount="3" wrapText="true" styleClass="form-textarea" />
-                                                                                        <HBox spacing="10.0" styleClass="button-group">
+                                                                                        <TextArea fx:id="mealDescField" prefRowCount="4" wrapText="true" styleClass="form-textarea" />
+                                                                                        <HBox spacing="12.0" styleClass="button-group">
                                                                                             <children>
                                                                                                 <Button onAction="#handleAddMeal" styleClass="success-button" text="Add Meal" />
                                                                                                 <Button onAction="#handleUpdateMeal" styleClass="primary-button" text="Update" />
@@ -137,7 +133,7 @@
                                                                         </VBox>
                                                                     </children>
                                                                     <padding>
-                                                                        <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
+                                                                        <Insets bottom="20.0" left="20.0" right="20.0" top="15.0" />
                                                                     </padding>
                                                                 </HBox>
                                                             </content>
@@ -148,14 +144,14 @@
                                         </TabPane>
                                     </children>
                                     <padding>
-                                        <Insets bottom="12.0" left="12.0" right="12.0" top="8.0" />
+                                        <Insets bottom="15.0" left="15.0" right="15.0" top="12.0" />
                                     </padding>
                                 </VBox>
                             </content>
                         </ScrollPane>
                     </children>
                     <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+                        <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
                     </padding>
                 </VBox>
             </children>
