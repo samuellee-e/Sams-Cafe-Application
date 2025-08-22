@@ -122,8 +122,8 @@
                                                                 <!-- Feature Buttons -->
                                                                 <VBox spacing="4.0">
                                                                     <children>
-                                                                        <Button maxWidth="Infinity" onAction="#handleBMITracker" styleClass="feature-button" text="📊 BMI Tracker" />
-                                                                        <Button maxWidth="Infinity" onAction="#handleNutritionStats" styleClass="feature-button" text="📈 Nutrition Stats" />
+                                                                        <Button maxWidth="Infinity" onAction="#handleBMITracker" styleClass="login-button" text="📊 BMI Tracker" />
+                                                                        <Button maxWidth="Infinity" onAction="#handleNutritionStats" styleClass="login-button" text="📈 Nutrition Stats" />
                                                                     </children>
                                                                 </VBox>
                                                             </children>
