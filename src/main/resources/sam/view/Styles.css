@@ -1379,3 +1379,10 @@
     -fx-background-size: cover;
     -fx-background-position: center;
 }
+
+.background-samscafe {
+    -fx-background-image: url("/images/sams_cafe.jpg");
+    -fx-background-repeat: no-repeat;
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}

@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="background-cafe"
+<AnchorPane prefHeight="600.0" prefWidth="1000.0" styleClass="background-samscafe"
             xmlns="http://javafx.com/javafx/23.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sam.view.OrderDetailsController">
