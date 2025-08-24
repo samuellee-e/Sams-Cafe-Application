@@ -66,18 +66,16 @@ class BMITrackerController {
     MainApp.currentUser.foreach { user =>
       val recommendedMeals = user.getRecommendedMeals
       recommendedMealsFlow.getChildren.clear()
-
-      // Set up GridPane column constraints for exactly 2 columns
+      
       recommendedMealsFlow.getColumnConstraints.clear()
       val maxCols = 2
       for (_ <- 0 until maxCols) {
         val colConstraint = new ColumnConstraints()
         colConstraint.setHgrow(Priority.ALWAYS)
-        colConstraint.setPercentWidth(50) // 2 equal-width columns
+        colConstraint.setPercentWidth(50) 
         recommendedMealsFlow.getColumnConstraints.add(colConstraint)
       }
-
-      // Ensure GridPane aligns content to center
+      
       recommendedMealsFlow.setAlignment(Pos.TOP_CENTER)
 
       var col = 0
@@ -89,9 +87,8 @@ class BMITrackerController {
           val mealCardNode: Node = loader.load()
           val controller: MealCardController = loader.getController
 
-          // Just set the meal without debug printing
+          
           controller.setMeal(meal, () => {
-            // action when added to cart
           })
 
           mealCardNode match {
@@ -119,9 +116,7 @@ class BMITrackerController {
       }
     }
   }
-
-
-
+  
   private def updateRecommendations(): Unit = {
     MainApp.currentUser.foreach { user =>
       val bmiCategory = user.getBMICategory

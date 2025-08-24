@@ -76,7 +76,6 @@ class MealCardController {
         mealImageView.setImage(image)
       } else {
         // If no placeholder exists, we'll leave it empty
-        // You could also generate a simple colored rectangle here
         mealImageView.setImage(null)
       }
     } catch {

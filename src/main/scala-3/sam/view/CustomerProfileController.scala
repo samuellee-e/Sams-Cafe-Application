@@ -52,7 +52,7 @@ class CustomerProfileController {
     }
   }
 
-  // FIXED: Load order history from database instead of in-memory collection
+  // Load order history from database 
   private def loadOrderHistory(): Unit = {
     orderHistoryContainer.getChildren.clear()
     MainApp.currentUser.foreach { user =>
@@ -62,7 +62,7 @@ class CustomerProfileController {
           if (userOrders.isEmpty) {
             orderHistoryContainer.getChildren.add(new Label("No order history"))
           } else {
-            userOrders.take(20).foreach { order => // Show last 20 orders
+            userOrders.take(50).foreach { order => // Show last 50 orders
               val button = new Button(f"${order.id}  |  ${order.timestamp.toLocalDate}  |  ${order.timestamp.toLocalTime}  |  $$${order.totalPrice}%.2f")
               button.getStyleClass.add("order-history-button")
               button.setMaxWidth(Double.MaxValue)

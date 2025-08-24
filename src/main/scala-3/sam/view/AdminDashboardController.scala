@@ -39,7 +39,7 @@ class AdminDashboardController {
     })
   }
 
-  // FIXED: Load statistics from database instead of in-memory collections
+  // Load statistics from database instead of in-memory collections
   private def updateDashboardStats(): Unit = {
     // Load user count from database
     val userCount = User.getAllUsers.length

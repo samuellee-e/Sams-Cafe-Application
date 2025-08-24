@@ -82,14 +82,13 @@ class FoodCatalogController {
 
   private def updateMealsDisplay(): Unit = {
     mealsGrid.getChildren.clear()
-
-    // Set column constraints for exactly 2 columns
+    
     mealsGrid.getColumnConstraints.clear()
     val maxCols = 2
     for (_ <- 0 until maxCols) {
       val colConstraint = new javafx.scene.layout.ColumnConstraints()
       colConstraint.setHgrow(javafx.scene.layout.Priority.ALWAYS)
-      colConstraint.setPercentWidth(50) // This ensures 2 equal-width columns
+      colConstraint.setPercentWidth(50) 
       mealsGrid.getColumnConstraints.add(colConstraint)
     }
 
