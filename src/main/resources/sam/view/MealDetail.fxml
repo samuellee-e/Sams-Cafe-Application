@@ -19,14 +19,10 @@
             xmlns="http://javafx.com/javafx/23.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="sam.view.MealDetailController">
-
     <children>
-        <!-- Elegant background -->
         <StackPane styleClass="background-gradient" AnchorPane.bottomAnchor="0.0"
                    AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
                    AnchorPane.topAnchor="0.0" />
-
-        <!-- Scrollable content -->
         <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER"
                     styleClass="elegant-scroll"
                     AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
@@ -36,10 +32,8 @@
                     <children>
                         <VBox alignment="TOP_CENTER" spacing="12.0" styleClass="meal-detail-main">
                             <children>
-                                <!-- Main content in optimized horizontal layout -->
                                 <HBox spacing="20.0" styleClass="content-layout-expandable">
                                     <children>
-                                        <!-- Image section -->
                                         <VBox alignment="CENTER" styleClass="image-section-elegant">
                                             <children>
                                                 <StackPane styleClass="image-frame-luxury">
@@ -51,8 +45,6 @@
                                                 </StackPane>
                                             </children>
                                         </VBox>
-
-                                        <!-- Details section -->
                                         <VBox spacing="8.0" styleClass="details-section" HBox.hgrow="ALWAYS">
                                             <children>
                                                 <VBox spacing="2.0">
@@ -63,8 +55,6 @@
                                                 </VBox>
                                                 <Label fx:id="mealDescriptionLabel" styleClass="meal-description-compact"
                                                        text="Meal description" wrapText="true" />
-
-                                                <!-- Nutrition info -->
                                                 <GridPane hgap="8.0" vgap="3.0" styleClass="nutrition-grid-compact">
                                                     <columnConstraints>
                                                         <ColumnConstraints prefWidth="50.0" />
@@ -87,10 +77,7 @@
                                                         <Label fx:id="carbsLabel" styleClass="nutrition-value-compact" text="0g" GridPane.columnIndex="3" GridPane.rowIndex="1" />
                                                     </children>
                                                 </GridPane>
-
                                                 <Separator styleClass="elegant-separator" />
-
-                                                <!-- Info section -->
                                                 <VBox spacing="4.0">
                                                     <children>
                                                         <HBox alignment="CENTER_LEFT" spacing="5.0">
@@ -119,8 +106,6 @@
                                                         </HBox>
                                                     </children>
                                                 </VBox>
-
-                                                <!-- Action section -->
                                                 <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="action-section-compact">
                                                     <children>
                                                         <Label styleClass="quantity-label-elegant" text="Qty:" />
@@ -144,8 +129,6 @@
                 </StackPane>
             </content>
         </ScrollPane>
-
-        <!-- Floating Back Button at top-right -->
         <Button onAction="#handleBack" styleClass="back-button" text="← Back"
                 AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
     </children>

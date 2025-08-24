@@ -18,13 +18,10 @@
 
 <AnchorPane prefHeight="800.0" prefWidth="1200.0" styleClass="welcome-background" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.RegisterController">
     <children>
-        <!-- StackPane fills the AnchorPane -->
         <StackPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
-                <!-- Scrollable container -->
                 <ScrollPane fitToHeight="true" fitToWidth="true" hbarPolicy="NEVER" pannable="true" vbarPolicy="AS_NEEDED">
                     <content>
-                        <!-- StackPane to center VBox -->
                         <StackPane alignment="CENTER">
                             <children>
                                 <VBox alignment="CENTER" maxWidth="640.0" prefHeight="350.0" maxHeight="350.0" prefWidth="640.0" spacing="20.0" styleClass="login-container">
@@ -35,8 +32,6 @@
                                             </font>
                                         </Label>
                                         <Label styleClass="welcome-subtitle" text="Join Sam's Cafe for a personalized dining experience" />
-
-                                        <!-- Registration form -->
                                         <GridPane hgap="20.0" vgap="15.0">
                                             <columnConstraints>
                                                 <ColumnConstraints minWidth="150.0" />
@@ -45,22 +40,16 @@
                                             <children>
                                                 <Label text="Full Name:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
                                                 <TextField fx:id="nameField" prefHeight="26.0" prefWidth="399.0" promptText="Enter your full name" GridPane.columnIndex="1" GridPane.rowIndex="0" />
-
                                                 <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
                                                 <TextField fx:id="emailField" promptText="Enter your email" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-
                                                 <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
                                                 <PasswordField fx:id="passwordField" promptText="Enter password (min 6 chars)" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-
                                                 <Label text="Confirm Password:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
                                                 <PasswordField fx:id="confirmPasswordField" promptText="Confirm your password" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-
                                                 <Label text="Age:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
                                                 <TextField fx:id="ageField" promptText="Enter your age" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-
                                                 <Label text="Height (cm):" GridPane.columnIndex="0" GridPane.rowIndex="5" />
                                                 <TextField fx:id="heightField" promptText="Enter height in centimeters" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-
                                                 <Label text="Weight (kg):" GridPane.columnIndex="0" GridPane.rowIndex="6" />
                                                 <TextField fx:id="weightField" promptText="Enter weight in kilograms" GridPane.columnIndex="1" GridPane.rowIndex="6" />
                                             </children>
@@ -74,11 +63,7 @@
                                                 <RowConstraints />
                                             </rowConstraints>
                                         </GridPane>
-
-                                        <!-- Feedback labels -->
                                         <Label fx:id="errorLabel" styleClass="error-label" />
-
-                                        <!-- Action buttons -->
                                         <HBox alignment="CENTER" spacing="15.0">
                                             <children>
                                                 <Button onAction="#handleRegister" prefWidth="140.0" styleClass="primary-button" text="Register" />
@@ -100,8 +85,6 @@
                 </ScrollPane>
             </children>
         </StackPane>
-
-        <!-- Back to Welcome button fixed at top-right -->
         <Button onAction="#handleBackToWelcome" styleClass="back-button" text="← Back" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="10.0" />
     </children>
 </AnchorPane>

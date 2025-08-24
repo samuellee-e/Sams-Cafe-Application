@@ -10,13 +10,10 @@
 
 <AnchorPane prefHeight="800.0" prefWidth="1200.0" styleClass="background-cafe" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.NutritionStatsController">
     <children>
-        <!-- StackPane to center the card -->
         <StackPane AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
             <children>
-                <!-- Fixed Size Card inside VBox -->
                 <VBox alignment="CENTER" maxWidth="700.0" minWidth="700.0" prefWidth="700.0" maxHeight="500.0" minHeight="500.0" prefHeight="500.0" spacing="8.0" style="-fx-background-color: rgba(255,255,255,0.95); -fx-background-radius: 15; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 3);">
                     <children>
-                        <!-- Compact Header -->
                         <HBox alignment="CENTER_LEFT" spacing="15.0" styleClass="page-header">
                             <children>
                                 <Label styleClass="page-title" text="Nutrition Analytics Dashboard">
@@ -30,13 +27,10 @@
                                 <Insets bottom="5.0" left="10.0" right="10.0" top="5.0"/>
                             </padding>
                         </HBox>
-
-                        <!-- Scrollable Content -->
                         <ScrollPane fitToHeight="true" fitToWidth="true" VBox.vgrow="ALWAYS">
                             <content>
                                 <VBox spacing="10.0" styleClass="content-container">
                                     <children>
-                                        <!-- Stats Grid -->
                                         <GridPane hgap="15.0" vgap="15.0" styleClass="stats-grid">
                                             <columnConstraints>
                                                 <ColumnConstraints percentWidth="33.0" halignment="CENTER"/>
@@ -86,8 +80,6 @@
                                                 </VBox>
                                             </children>
                                         </GridPane>
-
-                                        <!-- Health Score -->
                                         <VBox spacing="10.0" styleClass="health-score-card">
                                             <children>
                                                 <Label styleClass="card-title" text="Health Score Analysis"/>
@@ -110,8 +102,6 @@
                                                 <Label styleClass="health-description" text="Calculated based on balanced nutrition intake, calorie management, and dietary variety." wrapText="true"/>
                                             </children>
                                         </VBox>
-
-                                        <!-- Chart -->
                                         <VBox spacing="10.0" styleClass="chart-card">
                                             <children>
                                                 <Label styleClass="card-title" text="Nutrition Trends"/>

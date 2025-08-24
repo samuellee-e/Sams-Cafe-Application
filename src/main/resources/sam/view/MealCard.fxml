@@ -8,11 +8,8 @@
       styleClass="meal-card" xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="sam.view.MealCardController">
     <children>
-        <!-- Meal Image -->
         <ImageView fx:id="mealImageView" fitHeight="120.0" fitWidth="220.0"
                    pickOnBounds="true" preserveRatio="false" styleClass="meal-image" />
-
-        <!-- Meal Information Container -->
         <VBox alignment="CENTER" spacing="5.0" VBox.vgrow="ALWAYS">
             <children>
                 <Label fx:id="mealNameLabel" alignment="CENTER" styleClass="meal-name"
@@ -31,8 +28,6 @@
                 <Insets bottom="4.0" left="8.0" right="8.0" top="4.0" />
             </padding>
         </VBox>
-
-        <!-- Action Buttons -->
         <HBox alignment="CENTER" spacing="6.0">
             <children>
                 <Button fx:id="addToCartButton" minWidth="80.0" onAction="#handleAddToCart"

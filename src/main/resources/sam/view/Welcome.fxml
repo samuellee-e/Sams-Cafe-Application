@@ -10,7 +10,6 @@
             fx:controller="sam.view.WelcomeController">
 
     <children>
-        <!-- Root VBox with background -->
         <VBox fx:id="rootVBox" alignment="CENTER"
               prefHeight="800.0" prefWidth="1200.0"
               AnchorPane.topAnchor="0.0"
@@ -18,22 +17,13 @@
               AnchorPane.leftAnchor="0.0"
               AnchorPane.rightAnchor="0.0"
               styleClass="welcome-background">
-
-            <!-- Inner VBox for text + buttons -->
             <VBox fx:id="contentBox" alignment="CENTER"
                   styleClass="welcome-container"
                   prefHeight="380.0" prefWidth="480.0" maxHeight="380.0" maxWidth="480.0" spacing="15.0">
                 <children>
-                    <!-- Title -->
                     <Label fx:id="welcomeLabel" text="Welcome to Sam's Cafe" styleClass="welcome-title"/>
-
-                    <!-- Subtitle -->
                     <Label text="Premium Dining Experience" styleClass="welcome-subtitle"/>
-
-                    <!-- Date/Time -->
                     <Label fx:id="dateTimeLabel" text="Current Date Time" styleClass="datetime-label"/>
-
-                    <!-- Buttons -->
                     <VBox alignment="CENTER" spacing="12.0">
                         <children>
                             <Button fx:id="loginBtn" text="Customer Login"

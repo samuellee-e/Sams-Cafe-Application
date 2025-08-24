@@ -1267,8 +1267,6 @@
     -fx-font-weight: bold;
 }
 
-/* ===== BROWN/BEIGE LUXURY THEME ===== */
-
 /* ===== ROOT CONTAINER & BACKGROUND ===== */
 .root-container {
     -fx-background-color: #f5f2e8;
@@ -1293,7 +1291,7 @@
     -fx-background-radius: 5;
 }
 
-/* ===== MAIN CONTAINER - CENTERED WITH FIXED WIDTH ===== */
+/* ===== MAIN CONTAINER ===== */
 .meal-detail-main {
     -fx-background-color: transparent;
     -fx-effect: dropshadow(gaussian, rgba(139, 105, 70, 0.2), 15, 0.4, 0, 3);
@@ -1331,7 +1329,7 @@
     -fx-scale-x: 1.05;
 }
 
-/* ===== EXPANDABLE CONTENT LAYOUT - FIXED WIDTH ===== */
+/* ===== EXPANDABLE CONTENT LAYOUT ===== */
 .content-layout-expandable {
     -fx-background-color: rgba(249, 246, 240, 0.98);
     -fx-background-radius: 16;
@@ -1448,7 +1446,7 @@
     -fx-text-fill: #5d4037;
 }
 
-/* ===== QUANTITY SPINNER FIX ===== */
+/* ===== QUANTITY SPINNER ===== */
 .quantity-spinner-elegant {
     -fx-background-color: #f9f6f0;
     -fx-background-radius: 6;
@@ -1457,9 +1455,8 @@
     -fx-border-width: 2;
 }
 
-/* Fix for the text field inside the spinner */
 .quantity-spinner-elegant .text-field {
-    -fx-text-fill: #5d4037 !important; /* Dark brown text */
+    -fx-text-fill: #5d4037 !important;
     -fx-background-color: #f9f6f0;
     -fx-background-radius: 4;
     -fx-border-color: transparent;
@@ -1494,18 +1491,17 @@
     -fx-border-color: rgba(183, 152, 117, 0.6);
 }
 
-/* Style the arrows themselves - CORRECTED */
+/* Style the arrows themselves */
 .quantity-spinner-elegant .increment-arrow {
     -fx-background-color: #5d4037;
-    -fx-shape: "M 0 6 L 4 2 L 8 6 Z"; /* UP arrow for increment (top button) */
+    -fx-shape: "M 0 6 L 4 2 L 8 6 Z";
 }
 
 .quantity-spinner-elegant .decrement-arrow {
     -fx-background-color: #5d4037;
-    -fx-shape: "M 0 2 L 4 6 L 8 2 Z"; /* DOWN arrow for decrement (bottom button) */
+    -fx-shape: "M 0 2 L 4 6 L 8 2 Z";
 }
 
-/* Alternative approach - target spinner more specifically */
 .spinner {
     -fx-background-color: #f9f6f0;
     -fx-border-color: rgba(183, 152, 117, 0.6);
@@ -1572,7 +1568,7 @@
     -fx-scale-x: 1.05;
 }
 
-/* ===== RESPONSIVE EXPANSION - Updated for fixed width ===== */
+/* ===== RESPONSIVE EXPANSION  ===== */
 @media screen and (min-width: 700px) {
     .content-layout-expandable {
         -fx-min-height: 350;

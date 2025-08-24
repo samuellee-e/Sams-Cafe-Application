@@ -7,10 +7,8 @@
 
 <AnchorPane prefHeight="800.0" prefWidth="1200.0" styleClass="welcome-background" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="sam.view.AdminLoginController">
     <children>
-        <!-- StackPane fills the AnchorPane -->
         <StackPane AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
             <children>
-                <!-- Fixed-size VBox centered by StackPane -->
                 <VBox alignment="CENTER" prefHeight="380.0" prefWidth="480.0" maxHeight="380.0" maxWidth="480.0" spacing="15.0" styleClass="login-container">
                     <children>
                         <Label styleClass="welcome-title" text="Welcome Admin">
@@ -37,8 +35,6 @@
                 </VBox>
             </children>
         </StackPane>
-
-        <!-- Back button fixed at top-right -->
         <Button onAction="#handleBackToWelcome" styleClass="back-button" text="← Back"
                 AnchorPane.topAnchor="10.0" AnchorPane.rightAnchor="10.0" />
     </children>

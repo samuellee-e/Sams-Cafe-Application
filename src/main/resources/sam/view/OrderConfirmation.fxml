@@ -10,14 +10,10 @@
               AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0"
               AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
-                <!-- One big confirmation box -->
                 <VBox alignment="CENTER" maxWidth="400.0" spacing="15.0" styleClass="confirmation-container">
                     <children>
-                        <!-- Title and subtitle now inside the box -->
                         <Label styleClass="welcome-title" text="Order Confirmed!" />
                         <Label styleClass="welcome-subtitle" text="Your order has been placed" />
-
-                        <!-- Order details -->
                         <GridPane hgap="10.0" vgap="10.0">
                             <columnConstraints>
                                 <ColumnConstraints />
@@ -44,14 +40,11 @@
                                        GridPane.columnIndex="1" GridPane.rowIndex="3" />
                             </children>
                         </GridPane>
-
                         <Separator />
                         <Label styleClass="next-steps-title" text="What's Next?" />
                         <Label styleClass="next-steps-text"
                                text="Please wait at your table. We'll bring your order soon!"
                                wrapText="true" />
-
-                        <!-- Buttons neatly centered -->
                         <HBox alignment="CENTER" spacing="15.0">
                             <children>
                                 <Button onAction="#handleNewOrder" styleClass="new-order-btn" text="New Order" />

@@ -15,12 +15,9 @@
 
         <VBox alignment="CENTER" prefHeight="400.0" prefWidth="600.0" spacing="15.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
             <children>
-                <!-- Box containing everything including the title -->
                 <VBox alignment="CENTER" maxWidth="400.0" spacing="10.0" styleClass="confirm-container">
                     <children>
-                        <!-- Title inside the box -->
                         <Label styleClass="welcome-title" text="Confirm Your Order" />
-
                         <VBox spacing="5.0">
                             <children>
                                 <Label styleClass="section-title" text="Table Number" />
