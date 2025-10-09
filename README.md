@@ -163,18 +163,19 @@ The challenges faced during development, particularly with database integration,
 
 ## Credits
 
-**Developer**: [Samuel Lee Zhi Jian]  
-**Institution**: [Sunway University]  
+**Developer**: Samuel Lee Zhi Jian
+**Institution**: Sunway University  
 **Course**: Object-Oriented Programming   
-**Academic Session**: [April/2025]
+**Academic Session**: April/2025
 
 ### Special Thanks:
-* [Dr. Chin Teck Min] for guidance and support
+* Dr. Chin Teck Min for guidance and support
 * Scala and ScalaFX communities for excellent documentation and resources
 * SQLite team for robust database engine
 * Fellow students and testers for feedback
 
 This project was developed as part of an Object-Oriented Programming course, showcasing the practical application of Scala in building real-world desktop applications.
+
 ---
 
 **Version**: 1.0.0  
