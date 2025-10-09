@@ -163,10 +163,10 @@ The challenges faced during development, particularly with database integration,
 
 ## Credits
 
-**Developer**: Samuel Lee Zhi Jian
-**Institution**: Sunway University  
-**Course**: Object-Oriented Programming   
-**Academic Session**: April/2025
+* **Developer**: Samuel Lee Zhi Jian
+* **Institution**: Sunway University
+* **Course**: Object-Oriented Programming   
+* **Academic Session**: April/2025
 
 ### Special Thanks:
 * Dr. Chin Teck Min for guidance and support
