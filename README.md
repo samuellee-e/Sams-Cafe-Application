@@ -2,6 +2,12 @@
 
 A modern cafe management system built with Scala and ScalaFX, featuring customer ordering, nutrition tracking, and administrative controls.
 
+## Demo Video
+
+[![Sam's Cafe Demo](https://img.youtube.com/vi/rEaj_jwLmyY/0.jpg)](https://www.youtube.com/watch?v=rEaj_jwLmyY)
+
+*Click the image above to watch the demo video*
+
 ## Features
 
 ### Customer Features
