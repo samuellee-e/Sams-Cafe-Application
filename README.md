@@ -162,11 +162,10 @@ This project demonstrates practical application of object-oriented programming c
 The challenges faced during development, particularly with database integration, controller communication, and Scala-JavaFX interoperability, provided valuable experience in software architecture and object-oriented design patterns.
 
 ## Credits
-
-* **Developer**: Samuel Lee Zhi Jian
-* **Institution**: Sunway University
-* **Course**: Object-Oriented Programming   
-* **Academic Session**: April/2025
+**Developer**: Samuel Lee Zhi Jian  
+**Institution**: Sunway University  
+**Course**: Object-Oriented Programming     
+**Academic Session**: April/2025
 
 ### Special Thanks:
 * Dr. Chin Teck Min for guidance and support
