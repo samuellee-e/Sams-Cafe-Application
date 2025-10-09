@@ -27,41 +27,6 @@ A modern cafe management system built with Scala and ScalaFX, featuring customer
 - **Build Tool**: SBT 
 - **Architecture**: MVC Pattern with FXML views
 
-## Project Structure
-
-```
-sam/
-├── MainApp.scala           # Application entry point
-├── model/                  # Data models
-│   ├── User.scala
-│   ├── Admin.scala
-│   ├── Meal.scala
-│   ├── CartItem.scala
-│   └── Order.scala
-├── view/                   # FXML views and controllers
-│   ├── RootLayout.fxml
-│   ├── Welcome.fxml
-│   ├── Login.fxml
-│   ├── Register.fxml
-│   ├── AdminLogin.fxml
-│   ├── AdminDashboard.fxml
-│   ├── FoodCatalog.fxml
-│   ├── MealDetail.fxml
-│   ├── Cart.fxml
-│   ├── ConfirmOrder.fxml
-│   ├── OrderConfirmation.fxml
-│   ├── CustomerProfile.fxml
-│   ├── BMITracker.fxml
-│   ├── NutritionStats.fxml
-│   ├── OrderDetails.fxml
-│   ├── Styles.css
-│   └── [Controllers]
-└── util/                   # Utilities
-    ├── Database.scala
-    ├── UserTable.scala
-    └── MealTable.scala
-```
-
 ## Prerequisites
 
 - **JDK**: Java 11 or higher
@@ -179,14 +144,37 @@ On first run, the application inserts sample data:
 
 ## License
 
-[Specify your license here - e.g., MIT, Apache 2.0, etc.]
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Acknowledgments
+## Learning Outcomes
 
-- ScalaFX community for excellent documentation
-- Contributors and testers
-- Open source libraries used in this project
+This project demonstrates practical application of object-oriented programming concepts in Scala:
 
+* **Inheritance**: Abstract `Account` class extended by `User` and `Admin` entities with shared and specialized properties
+* **Polymorphism**: Method overriding in `save()` implementations and uniform handling through `Database` trait
+* **Abstraction**: Abstract classes defining common interfaces while allowing specialized concrete implementations
+* **Generic Programming**: Type-safe collections using `ObservableBuffer[T]`, `Option[T]`, and `Try[T]` for robust error handling
+* **MVC Architecture**: Clear separation between models, views, and controllers for maintainable codebase
+* **Database Integration**: ScalikeJDBC with Derby for persistent storage and transaction management
+* **State Management**: Centralized application state using singleton pattern and observable collections
+* **Type Safety**: Leveraging Scala's strong type system with ScalaFX property types for reactive UI binding
+
+The challenges faced during development, particularly with database integration, controller communication, and Scala-JavaFX interoperability, provided valuable experience in software architecture and object-oriented design patterns.
+
+## Credits
+
+**Developer**: [Samuel Lee Zhi Jian]  
+**Institution**: [Sunway University]  
+**Course**: Object-Oriented Programming   
+**Academic Session**: [April/2025]
+
+### Special Thanks:
+* [Dr. Chin Teck Min] for guidance and support
+* Scala and ScalaFX communities for excellent documentation and resources
+* SQLite team for robust database engine
+* Fellow students and testers for feedback
+
+This project was developed as part of an Object-Oriented Programming course, showcasing the practical application of Scala in building real-world desktop applications.
 ---
 
 **Version**: 1.0.0  
